@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { memoryKeyring } from "@wirecat/cli-base"
-import type { RunOptions } from "@wirecat/cli-core/cli"
+import type { RunOptions } from "@wirecat/cli-core"
 import { mcpOverStdio } from "@wirecat/cli-core/testing"
 import { expect, it } from "vitest"
 import type { AsteriskEnvironment } from "./context.js"

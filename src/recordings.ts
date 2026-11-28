@@ -1,5 +1,5 @@
 import { posix } from "node:path"
-import { wallClock } from "@wirecat/cli-core/cli"
+import { wallClock } from "@wirecat/cli-core"
 import type { CdrRow } from "./cdr/record.js"
 import type { FileAccess, FileEntry } from "./files.js"
 

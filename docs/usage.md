@@ -30,7 +30,7 @@ A ring group, a queue or a transfer writes several records for one call. You see
   ```
 
 - **The people:** the caller, the employee who placed the call and each one who answered. Employees are named from
-  the caller ID of the calls they make. `memo context` and WireCat Desktop show each call's direction, the employee
+  the caller ID of the calls they make. `wcat context` and WireCat Desktop show each call's direction, the employee
   and the caller's number.
 - **The same person everywhere:** a caller whose mobile number is in your CRM or your chats is the same person
   there, so their calls sit next to their deals, messages and mail. A landline is only proposed as a match, since
@@ -47,7 +47,7 @@ over [MCP](#agents), name the connected tool instead.
 chats or mail:
 
 ```text prompt
-Use pbx CLI and memo. What did +7 916 123-45-67 call us about this month, what did we promise them, and did they
+Use pbx CLI and wcat. What did +7 916 123-45-67 call us about this month, what did we promise them, and did they
 write to us anywhere else? Quote the calls and messages you rely on.
 ```
 
@@ -133,7 +133,7 @@ pbx office search meetings "delivery" --tag refund
 ```
 
 A second run marks only the calls that are new since the first, and the answer lists what changed. A mark stays when
-a call is transcribed again. Memo and the other WireCat tools see the same marks. `tags remove refund --meeting 42`
+a call is transcribed again. `wcat` and the other WireCat tools see the same marks. `tags remove refund --meeting 42`
 takes a mark off.
 
 ```text prompt

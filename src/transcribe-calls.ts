@@ -8,13 +8,13 @@ import { pipeline } from "node:stream/promises"
 import { isCliError } from "@wirecat/cli-base"
 import type { QueryAst } from "@wirecat/cli-base/query"
 import {
-  type Attachment,
+  type MeetingAttachment as Attachment,
   formatMeetingReference,
   type MeetingStore,
   type MeetingTranscriptReceiptStore,
+  type Pcm,
   transcribeMeeting,
-} from "@wirecat/cli-core/meetings"
-import type { Pcm } from "@wirecat/cli-core/speech"
+} from "@wirecat/cli-core"
 import { callTranscriptionSource, type Recognition, type Recognize, speakersOf } from "./call-transcription.js"
 import type { FileAccess } from "./files.js"
 import type { RecordingSide } from "./source.js"

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import type { Pcm } from "@wirecat/cli-core/speech"
+import type { Pcm } from "@wirecat/cli-core"
 import { beforeEach, expect, it } from "vitest"
 import type { Speech } from "./commands/transcribe.js"
 import { asteriskFolder, configure, fakeSpeech, freshFolders, runCli } from "./testing/harness.js"
@@ -205,7 +205,7 @@ it("openai without the local voice detector refuses before any audio is read or 
 
 it("openai without a key refuses before any recording is read, and names the variable that gives it", async () => {
   await configure({ transcribe_engine: "openai" })
-  const { cloudSpeech } = await import("@wirecat/cli-core/speech")
+  const { cloudSpeech } = await import("@wirecat/cli-core")
   let read = 0
   const done = await transcribe([], {
     speech: speech({

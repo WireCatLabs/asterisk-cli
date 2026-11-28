@@ -2,9 +2,17 @@ import { existsSync } from "node:fs"
 import { CliError, isCliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
 import { defineQuery, fieldsHelp, parseLucene, validateQuery } from "@wirecat/cli-base/query"
-import { answerEntity, type BaseEnvironment, baseContext, environmentOf, FETCH } from "@wirecat/cli-core/cli"
-import { MEETING_QUERY, type MeetingStore, type MeetingTranscriptReceiptStore } from "@wirecat/cli-core/meetings"
-import { queryWordsAfterOptions } from "@wirecat/cli-core/meetings/cli"
+import {
+  answerEntity,
+  type BaseEnvironment,
+  baseContext,
+  environmentOf,
+  FETCH,
+  MEETING_QUERY,
+  type MeetingStore,
+  type MeetingTranscriptReceiptStore,
+  queryWordsAfterOptions,
+} from "@wirecat/cli-core"
 import { Command } from "commander"
 import * as v from "valibot"
 import { configuration } from "../config.js"
@@ -15,7 +23,7 @@ import type { TranscribeReport } from "../transcribe-calls.js"
 import { DEFAULT_SPEECH_MODEL } from "./models.js"
 
 export type Speech = Pick<
-  typeof import("@wirecat/cli-core/speech"),
+  typeof import("@wirecat/cli-core"),
   | "findModel"
   | "isInstalled"
   | "modelsDirectory"
@@ -125,7 +133,7 @@ export const transcribeCommand = (deps: TranscribeDeps): Command => {
     const context = baseContext(this, configuration.resolveSettings)
     const query = callQuery(words.join(" ").trim() || DEFAULT_QUERY)
     const env = deps.env()
-    const speech: Speech = environmentOf<SpeechEnvironment>(this).speech ?? (await import("@wirecat/cli-core/speech"))
+    const speech: Speech = environmentOf<SpeechEnvironment>(this).speech ?? (await import("@wirecat/cli-core"))
     const signal = deps.signal()
     const own = context.settings.configured
     // Only the profile's own section turns it on; cli-core's speech reads its own names for the two settings.

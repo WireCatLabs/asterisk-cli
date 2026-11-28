@@ -149,7 +149,7 @@ More:
 
 - Find an operator across the calls: `pbx office meetings people "Anna"`.
 - Export a call as Markdown or WebVTT: `pbx office meetings export 42 --format vtt --output call.vtt`.
-- Ask about one person across calls, chats and mail: `memo context "Ivan Testov"`.
+- Ask about one person across calls, chats and mail: `wcat context "Ivan Testov"`.
 
 More: [use it](https://github.com/WireCatLabs/asterisk-cli/blob/main/docs/usage.md).
 
@@ -248,7 +248,7 @@ pnpm release:check                     # every check CI runs
 ## Part of WireCat
 
 `pbx` is one of the [WireCat](https://wirecat.dev) tools. They share one local store, so a caller found in
-`pbx` is the same person in Telegram, MAX, WhatsApp, mail and the CRM, and `memo` answers about them across all
+`pbx` is the same person in Telegram, MAX, WhatsApp, mail and the CRM, and `wcat` answers about them across all
 of it. The PBX sibling is beeline-cli, for Beeline's cloud PBX.
 
 ## Contributing and license

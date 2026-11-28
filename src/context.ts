@@ -4,11 +4,12 @@ import {
   baseContext,
   environmentOf,
   type GlobalFlags,
+  type MeetingMeaningApi,
   ProfileTokenStore,
   type Settings,
-} from "@wirecat/cli-core/cli"
-import type { MeetingMeaningApi } from "@wirecat/cli-core/services"
-import type { SshTunnel, SshTunnelOptions } from "@wirecat/cli-core/sftp"
+  type SshTunnel,
+  type SshTunnelOptions,
+} from "@wirecat/cli-core"
 import type { Command } from "commander"
 import { type CdrReader, cdrReader } from "./cdr/reader.js"
 import type { SqlCdr, SqlCdrOptions, SqlSource } from "./cdr/sql.js"
@@ -99,7 +100,7 @@ const pinnedPlaces = (source: SourceConfig): Pinned[] => [
 ]
 
 const unpinned = async (pinned: Pinned, environment: AsteriskEnvironment, profile: string): Promise<never> => {
-  const hostKey = environment.sftpHostKey ?? (await import("@wirecat/cli-core/sftp")).sftpHostKey
+  const hostKey = environment.sftpHostKey ?? (await import("@wirecat/cli-core")).sftpHostKey
   const { host, port } = pinned.place
   throw hostKeyRefusal(profile, await hostKey({ host, ...(port ? { port } : {}) }), pinned)
 }
@@ -158,7 +159,7 @@ const tunnelFor = async (
   const hostKey =
     tunnel.hostKey ??
     (await unpinned({ place: tunnel, setting: "db_ssh_host_key", what: "SSH server" }, environment, profile))
-  const open = environment.sshTunnel ?? (await import("@wirecat/cli-core/sftp")).openSshTunnel
+  const open = environment.sshTunnel ?? (await import("@wirecat/cli-core")).openSshTunnel
   return open({
     host: tunnel.host,
     ...(tunnel.port ? { port: tunnel.port } : {}),

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import type { MeetingEmbedder, MeetingMeaningApi } from "@wirecat/cli-core/services"
+import type { MeetingEmbedder, MeetingMeaningApi } from "@wirecat/cli-core"
 import { beforeEach, expect, it } from "vitest"
 import { asteriskFolder, configure, fakeSpeech, freshFolders, type Ran, runCli } from "./testing/harness.js"
 
@@ -40,7 +40,7 @@ const topics: MeetingEmbedder = {
 
 /** cli-core's meaning code with the topics model in place of a downloaded one. */
 const meaning = async (): Promise<MeetingMeaningApi> => {
-  const services = await import("@wirecat/cli-core/services")
+  const services = await import("@wirecat/cli-core")
   return {
     searchMeetingsCombined: services.searchMeetingsCombined,
     proposeMeetingEmbedding: services.proposeMeetingEmbedding,

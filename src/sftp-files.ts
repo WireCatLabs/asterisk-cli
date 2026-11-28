@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises"
 import { posix } from "node:path"
 import { CliError, isCliError } from "@wirecat/cli-base"
-import type { SftpAuth, SftpClient, SftpEntry, SftpOptions } from "@wirecat/cli-core/sftp"
+import type { SftpAuth, SftpClient, SftpEntry, SftpOptions } from "@wirecat/cli-core"
 import type { FileAccess, FileEntry } from "./files.js"
 import { IDENTITY } from "./identity.js"
 import type { SftpPlace } from "./source.js"
@@ -64,7 +64,7 @@ export const sftpFiles = async (
   password: string | undefined,
   { signal, open }: { signal?: AbortSignal | undefined; open?: OpenSftp } = {},
 ): Promise<FileAccess> => {
-  const connect = open ?? (await import("@wirecat/cli-core/sftp")).openSftp
+  const connect = open ?? (await import("@wirecat/cli-core")).openSftp
   const client = await connect({
     host: place.host,
     ...(place.port ? { port: place.port } : {}),
