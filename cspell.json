@@ -4,6 +4,7 @@
   "ignorePaths": ["docs/commands.md", "docs/dev/**"],
   "words": [
     "asterisk",
+    "wcat",
     "Bitrix",
     "Deepgram",
     "whatsapp-cli",
