@@ -2,6 +2,20 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.13.0 — 28.11.2026
+
+### Added
+
+- **WireCat Desktop reads pbx's sign-in, MCP port and calls from pbx itself.** The manifest (`pbx --wcat-describe`)
+  now names the MCP server's port, 8763, the three ways to sign in (a Master.csv file, MySQL or PostgreSQL, the
+  database password typed on stdin), and the provider name `asterisk`, so Desktop opens a client's call with
+  `meetings show` and `meetings transcript`. Built on `@wirecat/cli-base` 1.2.0.
+
+### Fixed
+
+- **asterisk's package is smaller: it no longer carries its own copy of cli-core.** Built on @wirecat/cli-core 3.0.0
+  and @wirecat/cli-base 2.1.0. Needed for the WireCat store version 79 (memo became wcat).
+
 ## 0.12.0 — 27.11.2026
 
 ### Changed — may break callers
