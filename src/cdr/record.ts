@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto"
 import { CliError } from "@wirecat/cli-base"
-import { localMoment } from "@wirecat/cli-core/calendar"
+import { localMoment } from "@wirecat/cli-core"
 
 /**
  * One CDR row, by the field names of Asterisk's CDR specification

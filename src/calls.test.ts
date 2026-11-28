@@ -1,7 +1,7 @@
 import { appendFileSync, readFileSync, utimesSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { memoryKeyring } from "@wirecat/cli-base"
-import { wallClock } from "@wirecat/cli-core/cli"
+import { wallClock } from "@wirecat/cli-core"
 import { afterEach, beforeEach, expect, it } from "vitest"
 import { openAsteriskStore } from "./store.js"
 import { asteriskFolder, configure, freshFolders, runCli } from "./testing/harness.js"

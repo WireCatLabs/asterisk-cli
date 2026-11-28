@@ -3,8 +3,9 @@ import type {
   MeetingMediaDescriptor,
   MeetingRecognitionSegment,
   MeetingTranscriptionSource,
-} from "@wirecat/cli-core/meetings"
-import type { Pcm, TimedText } from "@wirecat/cli-core/speech"
+  Pcm,
+  TimedText,
+} from "@wirecat/cli-core"
 import type { RecordingSide } from "./source.js"
 
 export type Recognize = (pcm: Pcm) => Promise<TimedText[]>

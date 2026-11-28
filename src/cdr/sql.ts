@@ -1,7 +1,6 @@
 import type { Duplex } from "node:stream"
 import { CliError, isCliError } from "@wirecat/cli-base"
-import type { EventSink } from "@wirecat/cli-core/cli"
-import type { SqlColumn, SqlDriver, SqlOptions } from "@wirecat/cli-core/sql"
+import type { EventSink, SqlColumn, SqlDriver, SqlOptions } from "@wirecat/cli-core"
 import type { RawRow } from "./record.js"
 
 export interface SqlSource {
@@ -67,7 +66,7 @@ const worded = (source: SqlSource, error: unknown) => {
  * order that tells a transfer's legs apart, and which form of `since` the column compares with.
  */
 export const sqlCdr = async (source: SqlSource, password: string, options: SqlCdrOptions = {}): Promise<SqlCdr> => {
-  const { openSqlReader } = await import("@wirecat/cli-core/sql")
+  const { openSqlReader } = await import("@wirecat/cli-core")
   const reader = await openSqlReader({
     kind: source.kind,
     host: source.host,

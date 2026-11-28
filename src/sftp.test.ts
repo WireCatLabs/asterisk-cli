@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs"
 import { posix } from "node:path"
 import { CliError, memoryKeyring } from "@wirecat/cli-base"
-import type { SftpClient, SftpOptions } from "@wirecat/cli-core/sftp"
+import type { SftpClient, SftpOptions } from "@wirecat/cli-core"
 import { beforeEach, expect, it } from "vitest"
 import { EXAMPLES, fakeServer, HOUR_AGO, hostKey, IN_CALL, KEY, SFTP_PASSWORD as PASSWORD } from "./testing/fakes.js"
 import { configure, fakeSpeech, freshFolders, runCli } from "./testing/harness.js"

@@ -1,9 +1,9 @@
 import { CliError } from "@wirecat/cli-base"
 import { annotate, metaOf } from "@wirecat/cli-base/commands"
-import { linkFor } from "@wirecat/cli-core"
 import {
   addCallStatsCommand,
   addMeetingCombinedSearchCommand,
+  addMeetingCommands,
   addMeetingEmbeddingCommand,
   addMeetingTagsCommand,
   type Body,
@@ -13,7 +13,11 @@ import {
   hasSharedContract,
   inCommandRun,
   itemOf,
+  linkFor,
   listOf,
+  type MeetingCommandDeps,
+  type MeetingStore,
+  type MessageStore,
   NO_EFFECTS,
   openProfileStore,
   outputFor,
@@ -26,10 +30,7 @@ import {
   snakeKeys,
   writeNewFile,
   writesNewFileOnlyWith,
-} from "@wirecat/cli-core/cli"
-import type { MeetingStore } from "@wirecat/cli-core/meetings"
-import { addMeetingCommands, type MeetingCommandDeps } from "@wirecat/cli-core/meetings/cli"
-import type { MessageStore } from "@wirecat/cli-core/store"
+} from "@wirecat/cli-core"
 import { Command } from "commander"
 import type { CallSource } from "../call-source.js"
 import type { CdrRow } from "../cdr/record.js"
@@ -176,7 +177,7 @@ export const meetingsMount = () => {
     answers.push(() => renderAnswer(command, outputFor(command), body))
   }
   const signal = () => (action ? environmentOf(action).signal : undefined)
-  const services = () => import("@wirecat/cli-core/services")
+  const services = () => import("@wirecat/cli-core")
   // cli-core's commands below run no run of their own; each read inside one is recorded and bounded by --timeout.
   const inRun = <T>(body: () => Promise<T>): Promise<T> => (action ? inCommandRun(action, body) : body())
   const meaning = async () => {
@@ -345,9 +346,7 @@ export const meetingsMount = () => {
       let source: CallSource | undefined
       let finder: ((row: CdrRow) => Promise<Recording | null>) | undefined
       const textModel =
-        pathOf(at).join(" ") === "meetings embed"
-          ? (await import("@wirecat/cli-core/services")).chosenTextModel(env).id
-          : ""
+        pathOf(at).join(" ") === "meetings embed" ? (await import("@wirecat/cli-core")).chosenTextModel(env).id : ""
       opened = {
         store,
         accountId,

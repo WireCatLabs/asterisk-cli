@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { memoryKeyring } from "@wirecat/cli-base"
-import { setupProblems } from "@wirecat/cli-core/cli"
+import { setupProblems } from "@wirecat/cli-core"
 import { beforeEach, expect, it } from "vitest"
 import { configuration } from "./config.js"
 import { setup } from "./setup.js"

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { posix } from "node:path"
 import { PassThrough } from "node:stream"
 import { CliError } from "@wirecat/cli-base"
-import type { SftpClient, SftpEntry, SftpOptions, SshTunnel, SshTunnelOptions } from "@wirecat/cli-core/sftp"
+import type { SftpClient, SftpEntry, SftpOptions, SshTunnel, SshTunnelOptions } from "@wirecat/cli-core"
 import type { RawRow } from "../cdr/record.js"
 import type { SqlCdr, SqlCdrOptions, SqlSource } from "../cdr/sql.js"
 

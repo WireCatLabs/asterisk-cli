@@ -1,5 +1,5 @@
 import { CliError } from "@wirecat/cli-base"
-import { fromFile, type Settings } from "@wirecat/cli-core/cli"
+import { fromFile, type Settings } from "@wirecat/cli-core"
 import type { SqlSource } from "./cdr/sql.js"
 import { SOURCE_SETTINGS, type SourceSetting } from "./config.js"
 import { DESKTOP, IDENTITY } from "./identity.js"

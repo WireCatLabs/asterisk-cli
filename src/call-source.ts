@@ -1,11 +1,11 @@
-import { e164Of } from "@wirecat/cli-core"
-import type {
-  MeetingSave,
-  MeetingSource,
-  MeetingStore,
-  SourceMeeting,
-  SourceParticipant,
-} from "@wirecat/cli-core/meetings"
+import {
+  e164Of,
+  type MeetingSave,
+  type MeetingSource,
+  type MeetingStore,
+  type SourceMeeting,
+  type SourceParticipant,
+} from "@wirecat/cli-core"
 import { isDialable, type Party } from "./cdr/call.js"
 import { callsOf, extensionNames, type Leg, type PhoneCall } from "./cdr/calls.js"
 import type { CdrRow } from "./cdr/record.js"

@@ -1,7 +1,6 @@
 import { StringDecoder } from "node:string_decoder"
 import { CliError } from "@wirecat/cli-base"
 import { annotate } from "@wirecat/cli-base/commands"
-import { readSecret } from "@wirecat/cli-core"
 import {
   commandWords,
   environmentOf,
@@ -18,6 +17,7 @@ import {
   profileFree,
   profilesHere,
   REMOTE_READ,
+  readSecret,
   refuseCommandName,
   refuseUnderReadOnly,
   rememberAccount,
@@ -25,7 +25,7 @@ import {
   rootOf,
   secretInputOf,
   type TokenStorage,
-} from "@wirecat/cli-core/cli"
+} from "@wirecat/cli-core"
 import { Command } from "commander"
 import { configuration } from "../config.js"
 import { checkSource, contextOf, type Passwords, readyToRead, refuseOffline, refuseUnpinnedHost } from "../context.js"

@@ -1,11 +1,5 @@
 import { CliError } from "@wirecat/cli-base"
-import {
-  defineSetup,
-  fromFile,
-  type SetupBlock,
-  type SetupCheckInput,
-  type SetupCondition,
-} from "@wirecat/cli-core/cli"
+import { defineSetup, fromFile, type SetupBlock, type SetupCheckInput, type SetupCondition } from "@wirecat/cli-core"
 import type { SourceSetting } from "./config.js"
 import { configuration } from "./config.js"
 import { checkSource, contextOf, type Passwords } from "./context.js"

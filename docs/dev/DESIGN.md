@@ -77,7 +77,7 @@ Owner, 2026-11-12.
   `phone_region` takes the countries input's list as well as the older comma-separated text.
 - **The SSH tunnel** is cli-core's `openSshTunnel`, opened per command and closed with the reader, its key pinned in
   `db_ssh_host_key` as SFTP's is. `db_host` is the database as the SSH server sees it.
-- **The SQL reader** is cli-core's `openSqlReader` (`@wirecat/cli-core/sql`); `src/cdr/sql.ts` keeps only the CDR
+- **The SQL reader** is cli-core's `openSqlReader` (`@wirecat/cli-core`); `src/cdr/sql.ts` keeps only the CDR
   schema: the start column, the order that tells a transfer's legs apart, and which form of the cursor to compare.
   `mysql2`, `pg` and `ssh2` stay outside the bundle (`--external`) and load only for a database or SFTP source.
 - **Cloud transcription is `transcribe_engine`, read from the profile's own section.** cli-core's `transcribe_with` is

@@ -1,5 +1,5 @@
 import { CliError } from "@wirecat/cli-base"
-import { type EventSink, providerRequest, wallClock } from "@wirecat/cli-core/cli"
+import { type EventSink, providerRequest, wallClock } from "@wirecat/cli-core"
 import type { CdrRows } from "../call-source.js"
 import type { FileAccess } from "../files.js"
 import type { SourceConfig } from "../source.js"

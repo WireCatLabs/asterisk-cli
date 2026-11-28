@@ -1,5 +1,4 @@
-import type { EventSink } from "@wirecat/cli-core/cli"
-import type { SqlDriver } from "@wirecat/cli-core/sql"
+import type { EventSink, SqlDriver } from "@wirecat/cli-core"
 import { beforeEach, expect, it } from "vitest"
 import { type SqlSource, sqlCdr } from "./sql.js"
 
