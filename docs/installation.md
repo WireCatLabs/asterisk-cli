@@ -9,7 +9,7 @@ profile.
 
 Once it is connected, you can ask your agent who called about an order last week and what was agreed, find every
 call from one number, or see a caller's calls next to their chats, mail and CRM card. `pbx` keeps each call in the
-local WireCat store, and Memo and the search of every WireCat tool find it there with the rest of your data.
+local WireCat store, and `wcat` and the search of every WireCat tool find it there with the rest of your data.
 
 You connect `pbx` once per phone system. It needs read access to the call log, as a file or as a database user that
 may only read, and to the recordings folder if you want the text of the calls. WireCat Desktop and
@@ -438,7 +438,7 @@ a service may need the consent of the people on it; see [security](security.md#r
 
 ## Search the calls with everything else
 
-The calls are in the WireCat store every WireCat tool reads. An agent with `memo` asks about one person across
+The calls are in the WireCat store every WireCat tool reads. An agent with `wcat` asks about one person across
 calls, chats and mail; `search all` in any WireCat CLI searches them together. Next: [use it](usage.md), how commands
 are built and how an agent reads the calls.
 

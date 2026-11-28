@@ -89,7 +89,7 @@ fine (FreePBX with Scribe), or an agent that changes the phone system itself, su
 
 ## With your other WireCat tools
 
-- **Memo** answers questions about one person across calls, chats, mail and notes.
+- **`wcat`** answers questions about one person across calls, chats, mail and notes.
 - **The CRM tools**, such as Bitrix24's `b24`, bring contacts and deals, so a caller's calls appear beside their deal.
 - **WireCat Desktop** connects the phone system in a form, keeps the sync on a timer and plays a call's recording when
   the recordings folder is on your computer.
