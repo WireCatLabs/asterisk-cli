@@ -57,7 +57,7 @@ call cannot instruct the agent.
 `pbx` never changes the phone system, so an agent can only change things on your computer. Two of them still matter:
 
 - `meetings transcribe` sends the speech of each recording to OpenAI when the profile has `transcribe_engine openai`.
-- `tags add` and `tags remove` change the marks that Memo and the other WireCat tools see.
+- `tags add` and `tags remove` change the marks that wcat and the other WireCat tools see.
 
 Over MCP nobody is at a terminal to answer `ask`, so set `readonly` or `deny` for each command the agent must not
 run:
