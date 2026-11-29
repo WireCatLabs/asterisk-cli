@@ -2,6 +2,15 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.14.0 — 29.11.2026
+
+### Changed — may break callers
+
+- **cli-core 3.2.0.** `pbx_tools_search` gives at most 5 matches, with full arguments for the first 2 and no `output`
+  schema (`schema: true` with an exact name gives it). A match shows `availability` only when the command is refused
+  or asks first. A listing with no words puts the upkeep commands (config, sign-in, the store, doctor and the like)
+  into one `service` group.
+
 ## 0.13.0 — 28.11.2026
 
 ### Added
