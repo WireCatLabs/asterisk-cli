@@ -137,7 +137,7 @@ stored meetings and their records
 
 ### `pbx meetings list`
 
-meetings, newest first: the service's and the stored ones, kept in the store
+meetings, newest first: the stored ones and the service's, which it never stores
 
 ```sh
 pbx meetings list [query] [options]
@@ -149,7 +149,7 @@ pbx meetings list [query] [options]
 
 | Option | What it does |
 |---|---|
-| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, kept in the store (default: both). |
+| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 | `--limit <n>` | meetings per page; the profile's defaults.limit when absent. |
 | `--page <n>` | which page, starting at 1. |
 
@@ -173,7 +173,7 @@ pbx meetings show <meeting> [options]
 
 | Option | What it does |
 |---|---|
-| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, kept in the store (default: both). |
+| `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 
 **Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 21 more; every field: pbx commands info meetings show
 
@@ -281,6 +281,8 @@ pbx meetings sync [options]
 | `--since-time <time>` | fetch meetings starting at or after this ISO 8601 date or time, or 30m, 2h, 7d ago. |
 | `--lookback-days <days>` | revisit recent occurrences for late transcripts (0–31). |
 | `--rescan` | read the last 30 days again, not only what came after the last sync. |
+| `--query <query>` | store what `meetings list <query>` finds on the service and shows unstored; the sync's position stays. |
+| `--meeting <id>` | store one meeting as `meetings show` reads it, with its people, transcript and documents: its number, ref or the service's id. |
 
 **Returns:** meeting ingestion — meetings, participants, transcript_rows, summaries, warnings, timezone; every field: pbx commands info meetings sync
 

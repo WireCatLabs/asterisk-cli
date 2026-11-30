@@ -7,6 +7,16 @@ const HIT_FILTERS = "cli-core's searchMeetingHits filters by this option; its me
 const LONG_RUNNING = `starts an HTTP server or a background process that runs until stopped; ${SHARED_MCP}`
 
 export const UNTESTED: { command: string; option?: string; reason: string }[] = [
+  {
+    command: "meetings sync",
+    option: "--query",
+    reason: "cli-core's meetings sync; its meetings-sync tests keep what one query found and leave the sync position",
+  },
+  {
+    command: "meetings sync",
+    option: "--meeting",
+    reason: "cli-core's meetings sync; its meetings-sync tests keep one meeting by its store id or the service's id",
+  },
   ...["meetings list", "meetings show"].map((command) => ({
     command,
     option: "--backend",
