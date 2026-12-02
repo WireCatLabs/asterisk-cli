@@ -1,6 +1,10 @@
 ---
 name: asterisk-cli
-description: Use pbx, the WireCat CLI for Asterisk PBX phone calls, from an agent — find a call by time, number, words or meaning, read its transcript, count calls per employee, mark calls, transcribe new recordings, with the owner's profile and JSON answers. Use when a task needs the company's phone calls, what a caller said, or who called whom.
+description: >-
+  Asterisk PBX phone calls through pbx, with the owner's profile: import calls and recordings, transcribe them on this
+  computer, count calls per employee and mark calls. To find what a caller said or who called whom (even when the
+  question names the PBX), start with `wcat search all`; pbx's own search and reads are the fallback when wcat is not
+  installed.
 metadata:
   openclaw:
     requires:
@@ -18,8 +22,8 @@ and marks them. It never changes the PBX.
 
 > **Search with wcat first.** `wcat search all '<a few words>'` searches this tool's data together with mail,
 > chats, notes and every other source; read a hit with what it prints. Use `pbx` to bring calls in (`meetings sync`,
-> `meetings transcribe`), to count them (`stats calls show`) and to mark them (`tags add`). `pbx`'s own search is
-> the fallback when `wcat` is not installed (`command -v wcat` prints nothing).
+> `meetings transcribe`), to count them (`stats calls show`) and to mark them (`tags add`). `pbx`'s own search and reads
+> are the fallback when `wcat` is not installed (`command -v wcat` prints nothing).
 
 ## The profile
 
@@ -29,14 +33,15 @@ one, a command stops and lists the profiles: ask the owner.
 ## Answer a question from the calls
 
 1. `pbx office meetings sync --json`: import what is new from the PBX.
-2. Counts — calls per employee, missed calls and callbacks, by hour or day:
+2. A call by what was said: `wcat search all '<a few key words>' --compact`; read a hit with what it prints. Without
+   wcat: `pbx office search meetings "refund" --json`; `--model embeddinggemma` adds meaning.
+3. Counts — calls per employee, missed calls and callbacks, by hour or day:
    `pbx office stats calls show --since-time 7d --json`. Do not count `meetings list` yourself.
-3. One caller's calls, newest first: `pbx office meetings list "title:*79000000001*" --json`.
-4. What became of a call (answered by whom, talk time, voicemail, busy, not answered):
+4. One caller's calls, newest first: `pbx office meetings list "title:*79000000001*" --json`.
+5. What became of a call (answered by whom, talk time, voicemail, busy, not answered):
    `pbx office meetings show <id> --json`. Read it before you say a call was missed.
-5. What was said: `pbx office meetings transcript <id> --json`. None yet?
+6. What was said: `pbx office meetings transcript <id> --json`. None yet?
    `pbx office meetings transcribe id:<id> --json` makes one here when the call has a recording.
-6. A call by what was said: `pbx office search meetings "refund" --json`; `--model embeddinggemma` adds meaning.
 
 - One call is one meeting, its ring group, queue and transfer legs joined. Its title is the two sides,
   `+79000000001 → 101`; the outside number is international when the profile's `phone_region` is set.
