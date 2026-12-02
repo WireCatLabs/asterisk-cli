@@ -153,7 +153,7 @@ pbx meetings list [query] [options]
 | `--limit <n>` | meetings per page; the profile's defaults.limit when absent. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** meeting — ref, id, provider_id, provider, account, title, url, started_at, and 12 more; every field: pbx commands info meetings list
+**Returns:** meeting — ref, id, provider_id, provider, account, title, url, started_at, and 16 more; every field: pbx commands info meetings list
 
 **Next usually:** `pbx meetings show <meeting>`, `pbx meetings transcript <meeting>`, `pbx meetings summary <meeting>`
 
@@ -175,7 +175,7 @@ pbx meetings show <meeting> [options]
 |---|---|
 | `--backend <archive\|server\|both>` | where to read: the store (archive), the service (server), or both, never stored (default: both). |
 
-**Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 21 more; every field: pbx commands info meetings show
+**Returns:** meeting details — ref, id, provider_id, provider, account, title, url, started_at, and 25 more; every field: pbx commands info meetings show
 
 **Next usually:** `pbx meetings transcript <meeting>`, `pbx meetings summary <meeting>`, `pbx meetings export <meeting>`
 
@@ -197,7 +197,7 @@ pbx meetings transcript <meeting> [options]
 |---|---|
 | `--history` | include superseded transcript versions. |
 
-**Returns:** meeting transcript — ref, meeting, source, language, superseded_at, created_at, lines, untrusted; every field: pbx commands info meetings transcript
+**Returns:** meeting transcript — ref, meeting, source, language, superseded_at, created_at, lines, superseded_at_local, and 2 more; every field: pbx commands info meetings transcript
 
 **Example:** `pbx office meetings transcript 1 --json`
 
@@ -213,7 +213,7 @@ pbx meetings summary <meeting>
 |---|---|---|
 | `meeting` | required | stored meeting id. |
 
-**Returns:** meeting summary — id, meeting, source, title, overview, sections, next_steps, content, and 4 more; every field: pbx commands info meetings summary
+**Returns:** meeting summary — id, meeting, source, title, overview, sections, next_steps, content, and 6 more; every field: pbx commands info meetings summary
 
 **Next usually:** `pbx meetings show <meeting>`, `pbx meetings transcript <meeting>`, `pbx meetings export <meeting>`
 
@@ -386,7 +386,7 @@ pbx events list [query]
 |---|---|---|
 | `query` | optional | event id, origin or time fields that narrow the list. |
 
-**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 13 more; every field: pbx commands info events list
+**Returns:** event — id, event_series_id, title, description, location, starts_at, ends_at, timezone, and 20 more; every field: pbx commands info events list
 
 **Example:** `pbx office events list --json`
 
@@ -532,7 +532,7 @@ pbx tags list [query] [options]
 | `--limit <n>` | meetings per page, 1–500 (default 100). Default: `100`. |
 | `--page <n>` | page number. Default: `1`. |
 
-**Returns:** meeting tagging — meeting, meeting_id, title, started_at, tags, untrusted; every field: pbx commands info tags list
+**Returns:** meeting tagging — meeting, meeting_id, title, started_at, tags, untrusted, started_at_local; every field: pbx commands info tags list
 
 **Example:** `pbx office tags list tag:complaint --json`
 
@@ -1030,7 +1030,7 @@ pbx runs list [query] [options]
 | `--limit <n>` | how many to show. |
 | `--page <n>` | which page, starting at 1. |
 
-**Returns:** run — run_id, command, started_at, status, cli_version, profile, completed_at, requests, and 23 more; every field: pbx commands info runs list
+**Returns:** run — run_id, command, started_at, status, cli_version, profile, started_at_local, completed_at, and 25 more; every field: pbx commands info runs list
 
 **Example:** `pbx personal runs list --limit 10`
 
@@ -1050,7 +1050,7 @@ pbx runs show <run-id> [options]
 |---|---|
 | `--problems` | only failed responses, warnings and crashes. |
 
-**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 22 more; every field: pbx commands info runs show
+**Returns:** run details — run_id, command, started_at, status, cli_version, directory, event_count, events, and 24 more; every field: pbx commands info runs show
 
 **Example:** `pbx personal runs show run-101`
 
