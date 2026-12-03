@@ -1,4 +1,11 @@
-import { type Configuration, commandPermissions, plain, settingsFor } from "@wirecat/cli-core"
+import {
+  type Configuration,
+  commandPermissions,
+  plain,
+  settingsFor,
+  TRANSCRIBE_ENGINES,
+  transcribeUrlAllowed,
+} from "@wirecat/cli-core"
 import * as v from "valibot"
 import { IDENTITY } from "./identity.js"
 
@@ -58,8 +65,17 @@ const SOURCE_ENTRIES = {
   ),
   // Read from the profile's own section only, so it has no shared default: sending a business's calls away is
   // decided for one profile at a time. `transcribe_with` is cli-core's messenger setting, which pbx cannot set.
-  transcribe_engine: v.optional(v.picklist(["local", "openai"], plain("has to be local or openai"))),
+  transcribe_engine: v.optional(v.picklist(TRANSCRIBE_ENGINES, plain("has to be local or openai"))),
   transcribe_model: v.optional(text("the speech model of the service, such as gpt-transcribe")),
+  transcribe_url: v.optional(
+    v.pipe(
+      text("the service's address, such as https://speech.example.com/v1"),
+      v.check(
+        transcribeUrlAllowed,
+        "has to be https, or http only on this computer, without a user name, key or query",
+      ),
+    ),
+  ),
 }
 
 export type SourceSetting = keyof typeof SOURCE_ENTRIES

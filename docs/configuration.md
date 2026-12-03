@@ -47,13 +47,17 @@ What each setting means is on [install and connect](installation.md).
 
 ## Transcription
 
-These two are read from the profile's own part of the file only. A value in `defaults` does not send any profile's
-recordings away. See [cloud transcription](installation.md#cloud-transcription).
+These three are read from the profile's own part of the file. A value in `defaults` does not send any profile's
+recordings away. Each one a profile leaves unset comes from WireCat's shared speech setting, which `wcat models speech
+set` chooses for every tool at once (`wcat models speech show` shows it); unset there too, it is the default below. See [cloud transcription](installation.md#cloud-transcription).
 
 | Setting | Default | What it is |
 | --- | --- | --- |
-| `transcribe_engine` | `local` | `local`, on this computer, or `openai`, which sends the speech to OpenAI |
+| `transcribe_engine` | `local` | `local`, on this computer, or `openai`, which sends the speech to an OpenAI-compatible service |
 | `transcribe_model` | `gpt-transcribe` | the service's speech model, for `transcribe_engine openai` |
+| `transcribe_url` | the shared AI model's address, else OpenAI's | the service's address, for `transcribe_engine openai`: https, or http only on this computer |
+
+Only you change these: an agent that tries, over MCP or in a terminal, is refused.
 
 ## Permissions
 

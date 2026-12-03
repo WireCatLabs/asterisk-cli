@@ -32,7 +32,7 @@ the connection to the call records.
 | `network.failed` from the database | The server is not reachable from here. Reach it through the phone system's SSH, as [a database behind the phone system's SSH](installation.md#a-database-behind-the-phone-systems-ssh) shows. |
 | `sftp.host-key-missing` | The SFTP or SSH server's key is not pinned yet. Compare the fingerprint in the message with `ssh-keygen -lf` on the server, then run the `config set` it names. |
 | "this profile needs 2 passwords" | Type each password when asked, or pipe them one per line in the order the message gives. |
-| `transcription.no-key` | The profile transcribes with OpenAI and has no key. Give it in `OPENAI_API_KEY`, or `config set transcribe_engine local`. |
+| `transcription.no-key` | The profile transcribes with a service and no key is stored for its address. Run the `wcat models ai keys set <address>` the message names, give OpenAI's own key in `OPENAI_API_KEY`, or `config set transcribe_engine local`. |
 | A call has no recording | Check `recordings_path`, then `recordings_pattern`. A file changed in the last two minutes is left for the next sync. |
 | `model.not-downloaded` | Run `pbx models download gigaam-v3`, or the model the message names. |
 | A WAV, GSM or M4A call fails to transcribe | Install `ffmpeg`. |
