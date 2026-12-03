@@ -16,6 +16,7 @@ import {
   runsCommand,
   setupCommand,
   skillCommand,
+  TRANSCRIBE_SETTINGS,
   upgradeCommand,
 } from "@wirecat/cli-core"
 import type { Command } from "commander"
@@ -93,7 +94,8 @@ export const definition = (): ProgramDefinition => {
         latest: () => update.latest({}),
         install: (argv) => update.runUpdate(argv, {}),
       })),
-      configCommand(IDENTITY, configuration),
+      // Where a profile's calls go and which key pays is the owner's choice, never an agent's.
+      configCommand(IDENTITY, configuration, { ownerOnly: { settings: [...TRANSCRIBE_SETTINGS] } }),
       setupCommand(setup),
       runsCommand(IDENTITY),
     ],

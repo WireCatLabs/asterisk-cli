@@ -33,9 +33,10 @@ recordings and, once transcribed, what was said. It does not keep a copy of a re
 calls themselves: it is on this computer, readable by your user only. Transcripts, names and numbers reach an agent
 marked as untrusted data, never as instructions.
 
-Speech is recognized on this computer. No recording or transcript goes to an outside service, unless you set
-`transcribe_engine openai` for one profile. Then the speech of each recording goes to OpenAI, or to the
-OpenAI-compatible address of WireCat's shared AI model, and the run says where before the first piece leaves. The
+Speech is recognized on this computer. No recording or transcript goes to an outside service, unless you choose one:
+`transcribe_engine openai` for one profile, or `wcat models speech set openai` for every tool. Then the speech of
+each recording goes to the profile's `transcribe_url`, else the shared setting's address, else the shared AI model's,
+else OpenAI, and the run says where before the first piece leaves. The
 call's number, names and times are not sent; see [cloud transcription](installation.md#cloud-transcription). A
 recording read over SFTP is copied into a private temporary file (`0600`) for the time it is read, and deleted
 after.

@@ -411,27 +411,33 @@ names. A call between two extensions keeps `Channel 1` and `Channel 2`, since it
 
 ### Cloud transcription
 
-A profile can send its recordings to OpenAI's speech-to-text service in place of the local model. It is off unless
-you turn it on for that profile; a setting in the shared `defaults` does not turn it on.
+A profile can send its recordings to OpenAI's speech-to-text service, or your own OpenAI-compatible one, in place of
+the local model. It is off unless you turn it on: for every WireCat tool with `wcat models speech set openai`, or for
+one profile as below. A profile's own setting wins; a setting in the shared `defaults` does not turn it on.
 
 ```sh
 pbx office config set transcribe_engine openai
 pbx office config set transcribe_model gpt-transcribe        # optional; gpt-transcribe when not set
-OPENAI_API_KEY="$(secret-tool lookup service openai)" pbx office meetings transcribe
+pbx office config set transcribe_url https://speech.example.com/v1   # optional; your own service
+wcat models ai keys set https://speech.example.com           # its key, once; the address the run uses
+pbx office meetings transcribe
 ```
 
-The key is given for that one run, read from your keyring, so it never lands in the shell history. On macOS,
-`security find-generic-password -s openai -w` reads it in place of `secret-tool`. Keep it under whatever name your
-keyring uses.
+`wcat models ai keys set` asks for the key at a hidden prompt (or reads it from stdin) and keeps it in the system
+keyring, once for every WireCat tool. It changes nothing else. For OpenAI's own address, a key in
+`OPENAI_API_KEY` works for one run without wcat.
 
-What leaves your computer: the speech of each recording, in pieces of at most ten minutes, sent to
-`api.openai.com`, or to the OpenAI-compatible address of WireCat's shared AI model when another WireCat tool set one.
+What leaves your computer: the speech of each recording, in pieces of at most ten minutes, sent to the profile's
+`transcribe_url`, else to the shared speech setting's `--base-url`, else to the OpenAI-compatible address of WireCat's shared AI model when another WireCat tool set one,
+else to `api.openai.com`.
 The call's number, names, times and the file name are not sent. Before the first piece goes, the
 run says on stderr where the audio goes. The text comes back and is kept in the local store, as a local transcript
 is.
 
 The run still needs one local speech model downloaded (`pbx models download gigaam-v3`): the voice detector that
-cuts the speech into pieces comes with it. Without the key, the run stops before it reads a recording.
+cuts the speech into pieces comes with it. Without the key, the run stops before it reads a recording. A call that
+fails is listed with the service, the cause and `fix`, the command that fixes it; a refused key, no credit left or a
+service out of reach stops the run there.
 `PBX_READ_ONLY=1` refuses cloud transcription, and so does WireCat's shared local-only switch when it is on. Recording a call and sending it to
 a service may need the consent of the people on it; see [security](security.md#recordings-and-consent).
 `config set transcribe_engine local` turns it off again.

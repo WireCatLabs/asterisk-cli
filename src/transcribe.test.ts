@@ -188,7 +188,7 @@ it("only the profile's own setting sends audio away: one in the shared defaults 
   const seen: unknown[] = []
   const done = await transcribe([], { speech: speech({ cloudSpeech: cloud(seen) }) })
   expect(done.code, done.err).toBe(0)
-  expect(seen).toEqual([{ transcribeWith: undefined, transcribeModel: undefined }])
+  expect(seen).toEqual([])
   expect(done.err).not.toContain("leaves this computer")
 })
 
@@ -219,6 +219,62 @@ it("openai without a key refuses before any recording is read, and names the var
   expect(done.json()).toMatchObject({ error: { reason: "transcription.no-key" } })
   expect(done.err).toContain("OPENAI_API_KEY")
   expect(read).toBe(0)
+  expect(done.err).toContain("`wcat models ai keys set https://api.openai.com`")
+})
+
+it("a refused key stops the run at the first call, naming the service and the command that stores the key", async () => {
+  await configure({ transcribe_engine: "openai" })
+  const { cloudSpeech } = await import("@wirecat/cli-core")
+  const refusing = async () => new Response(JSON.stringify({ error: { code: "invalid_api_key" } }), { status: 401 })
+  const done = await runCli(["office", "meetings", "transcribe", "--json"], {
+    env: { OPENAI_API_KEY: "invented-test-key" },
+    speech: speech({
+      cloudSpeech: (deps) =>
+        cloudSpeech({
+          ...deps,
+          fetch: refusing,
+          cutter: () => ({ cut: () => [{ start: 0, end: 2 }], free: () => {} }),
+        }),
+    }),
+  })
+  expect(done.code, done.err).toBe(0)
+  const item = done.json().item as { stopped: boolean; remaining: number; failed: Record<string, unknown>[] }
+  expect(item.stopped).toBe(true)
+  expect(item.failed.at(-1)).toMatchObject({
+    reason: "auth.failed",
+    engine: "api.openai.com (gpt-transcribe)",
+    fix: "wcat models ai keys set https://api.openai.com",
+  })
+  expect(done.out).not.toContain("invented-test-key")
+})
+
+it("an agent cannot choose where the calls go, not even from its terminal", async () => {
+  const set = await runCli(["office", "config", "set", "transcribe_url", "https://a.example/v1", "--json"], {
+    env: { CLAUDECODE: "1" },
+  })
+  expect(set.code).not.toBe(0)
+  expect(set.err).toContain("an agent cannot change transcribe_url")
+  const unset = await runCli(["office", "config", "unset", "transcribe_engine", "--json"], {
+    env: { CLAUDECODE: "1" },
+  })
+  expect(unset.code).not.toBe(0)
+  expect(unset.err).toContain("an agent cannot change transcribe_engine")
+})
+
+it("transcribe_url takes https, or http only on this computer, and never shows a refused address back", async () => {
+  const set = await runCli(["office", "config", "set", "transcribe_url", "http://speech.example.test", "--json"])
+  expect(set.code).not.toBe(0)
+  expect(set.err).toContain("https, or http only on this computer")
+  const keyed = await runCli([
+    "office",
+    "config",
+    "set",
+    "transcribe_url",
+    "https://u:invented-secret@speech.example.test/v1",
+    "--json",
+  ])
+  expect(keyed.code).not.toBe(0)
+  expect(`${keyed.out}${keyed.err}`).not.toContain("invented-secret")
 })
 
 it("transcribe_engine takes local or openai only", async () => {

@@ -793,7 +793,7 @@
       "github.com",
       "*.githubusercontent.com"
     ],
-    "user_hosts": "the Asterisk CDR database, its SSH server or the SFTP server you set up"
+    "user_hosts": "the Asterisk CDR database, its SSH or SFTP server, and the transcription service you chose"
   },
   "desktop": {
     "tagline": "Asterisk calls and recordings, searchable",

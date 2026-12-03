@@ -13,6 +13,7 @@ import {
   type MeetingStore,
   type MeetingTranscriptReceiptStore,
   type Pcm,
+  type TranscriptionEngine,
   transcribeMeeting,
 } from "@wirecat/cli-core"
 import { callTranscriptionSource, type Recognition, type Recognize, speakersOf } from "./call-transcription.js"
@@ -36,7 +37,10 @@ export interface TranscribeReport {
   audio_ms: number
   failed: FailedCall[]
   remaining: number
-  /** True when the run stopped on its signal before reaching --max-meetings. */
+  /**
+   * True when the run stopped early: on its signal, or on a cause that refuses every call (a refused key, no credit,
+   * the service out of reach), listed last in `failed`.
+   */
   stopped: boolean
 }
 
@@ -45,6 +49,10 @@ export interface FailedCall {
   ref: string
   reason: string
   message: string
+  /** Who heard the audio: `the local model gigaam-v3`, `api.openai.com (gpt-transcribe)`. */
+  engine: string
+  /** The exact command that fixes the cause or runs the call again, when there is one. */
+  fix: string | null
 }
 
 export interface TranscribePorts {
@@ -55,6 +63,7 @@ export interface TranscribePorts {
   decode: (path: string) => Promise<Pcm[]>
   recognize: Recognize
   recognition: Recognition
+  engine: Pick<TranscriptionEngine, "label" | "failure">
   /** Which side is on which channel of a stereo recording, when the owner set `recordings_channels`. */
   sides?: readonly RecordingSide[] | null
 }
@@ -113,11 +122,13 @@ export const transcribeCalls = async (
     (a, b) => (b.startedAt ?? 0) - (a.startedAt ?? 0),
   )
   const report: TranscribeReport = { transcribed: 0, audio_ms: 0, failed: [], remaining: 0, stopped: false }
-  const failed = (meeting: number, reason: string, message: string): FailedCall => ({
+  const failed = (meeting: number, reason: string, message: string, fix: string | null = null): FailedCall => ({
     meeting,
     ref: formatMeetingReference({ type: "meeting", accountId, meetingId: meeting }),
     reason,
     message,
+    engine: ports.engine.label,
+    fix,
   })
   const pending = []
   for (const call of calls) {
@@ -166,11 +177,18 @@ export const transcribeCalls = async (
         break
       }
       if (isCliError(error) && error.code === "cancelled") throw error
-      const reason = isCliError(error) ? (error.details.reason ?? error.code) : "unexpected"
-      report.failed.push(
-        failed(call.id, String(reason), isCliError(error) ? error.message : "the call could not be transcribed"),
-      )
+      const known = ports.engine.failure(error, `meetings transcribe id:${call.id}`)
+      const reason = known?.reason ?? (isCliError(error) ? String(error.details.reason ?? error.code) : "unexpected")
+      const message = known?.message ?? (isCliError(error) ? error.message : "the call could not be transcribed")
+      report.failed.push(failed(call.id, reason, message, known?.fix ?? null))
       options.progress?.(`${index + 1}/${shown} meeting ${call.id} failed: ${reason}`)
+      // The same cause would refuse every call after it, each after its own retries.
+      if (known?.stopsRun) {
+        report.remaining = pending.length - index - 1
+        report.stopped = true
+        options.progress?.(`stopped: ${message}`)
+        break
+      }
     }
   }
   return report
