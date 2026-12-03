@@ -2,6 +2,14 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.16.2 — 03.12.2026
+
+### Fixed
+
+- **Uses `@wirecat/cli-core` 3.12.0 and `@wirecat/cli-base` 3.2.5.** The store moves to version 89, which adds
+  notifications, so `pbx` keeps reading a store that another WireCat tool on 3.12.0 has already moved. A sync run by
+  WireCat Desktop prints its progress, which Desktop shows.
+
 ## 0.16.1 — 03.12.2026
 
 ### Fixed
