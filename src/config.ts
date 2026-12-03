@@ -63,8 +63,8 @@ const SOURCE_ENTRIES = {
       v.regex(/^[^=,]+=[^=,]+(,[^=,]+=[^=,]+)*$/, "has to be extension=name pairs: 101=Anna Smirnova,103=Vera Orlova"),
     ),
   ),
-  // Read from the profile's own section only, so it has no shared default: sending a business's calls away is
-  // decided for one profile at a time. `transcribe_with` is cli-core's messenger setting, which pbx cannot set.
+  // Read from the profile's own section only, never `defaults`; what it leaves unset comes from wcat's shared speech
+  // setting. `transcribe_with` is cli-core's messenger setting, which pbx cannot set.
   transcribe_engine: v.optional(v.picklist(TRANSCRIBE_ENGINES, plain("has to be local or openai"))),
   transcribe_model: v.optional(text("the speech model of the service, such as gpt-transcribe")),
   transcribe_url: v.optional(

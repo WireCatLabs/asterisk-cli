@@ -50,7 +50,7 @@ Agent:  (runs pbx office meetings list "title:*79000000001*" --json, then pbx of
 - **Read-only against the PBX.** It opens Master.csv or a read-only database session and reads the recordings. It
   never writes, moves or deletes a file there, and needs no change to the dialplan.
 - **The recordings stay with you.** Speech is recognized on this computer. No recording or transcript goes to a speech
-  service, unless you turn on cloud transcription for one profile.
+  service, unless you choose one, for every tool or one profile.
 - **A call is one call.** The rows a ring group, a queue or a transfer writes are joined by their `linkedid`, and the
   call says what became of it: who answered after how long, who rang without answering, voicemail, busy or missed.
 - **One store with the other WireCat tools.** A caller's number is kept in the international form, as WhatsApp, MAX

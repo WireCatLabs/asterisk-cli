@@ -24,7 +24,7 @@ export const DESKTOP: ManifestIdentity = {
   docs: "https://wirecat.dev/en/docs/pbx",
   // Reached only with transcribe_engine openai (the profile's or wcat's shared one), through cli-core's speech code.
   hosts: ["api.openai.com"],
-  userHosts: "the Asterisk CDR database, its SSH or SFTP server, and your own transcription service (transcribe_url)",
+  userHosts: "the Asterisk CDR database, its SSH or SFTP server, and the transcription service you chose",
   tagline: "Asterisk calls and recordings, searchable",
   syncs: "call records and their recordings",
   mcpPort: 8763,
