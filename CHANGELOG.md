@@ -2,6 +2,25 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.16.1 — 03.12.2026
+
+### Fixed
+
+- **Built on @wirecat/cli-core 3.9.0 and @wirecat/cli-base 3.2.1** (were 3.6.3 and 3.1.4).
+- **Times show in your computer's time zone, with the offset** (cli-core 3.9.0). Text lines printed stored times in
+  UTC with no mark. They now read `2026-01-15 00:30 +01:00`, and a `--compact` row gives the whole date with its
+  year. A `--json` answer keeps every UTC field and adds `<field>_local` beside it, such as `started_at_local`, with
+  the zone in `meta.timezone`.
+- **The first `--help` screen is shorter and points agents to `pbx skill show` first** (cli-core 3.9.0). A search
+  with more hits and no next page says `# more: change the words`.
+- **The skill sends "what did the caller say" to `wcat` first.** An agent picks one skill by its description, and the
+  old one claimed every question about the company's calls for `pbx`. The description now keeps `pbx` for importing,
+  transcribing, counting and marking calls, and sends finding what was said to `wcat search all`. `pbx`'s own search
+  and reads stay the fallback without wcat.
+- **The agent skill sends searches to `wcat` first and gives the usual read in six steps.** It says
+  `wcat search all` searches the calls together with mail, chats and notes, and keeps `pbx` for importing,
+  transcribing, counting and marking calls. It no longer points an agent at the whole `commands --json` tree.
+
 ## 0.16.0 — 30.11.2026
 
 ### Added
