@@ -2,6 +2,14 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.17.1 — 04.12.2026
+
+### Fixed
+
+- **`meetings transcribe --offline` refuses a profile set to transcribe with a service**, before any recording is read
+  or sent (`offline.refused`), and names `pbx office config set transcribe_engine local` to transcribe on this computer
+  instead. Before, `--offline` still sent the audio to the service (cli-core 3.12.10).
+
 ## 0.17.0 — 03.12.2026
 
 ### Added
