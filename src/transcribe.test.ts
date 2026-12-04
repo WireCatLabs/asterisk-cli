@@ -182,6 +182,16 @@ it("a profile set to transcribe with openai sends the audio there, and says so b
   expect(done.err.split(CLOUD_LINE)).toHaveLength(2)
 })
 
+it("--offline refuses a profile set to openai before any audio is read or sent, and names the way to stay local", async () => {
+  await configure({ transcribe_engine: "openai" })
+  const seen: unknown[] = []
+  const done = await transcribe(["--offline"], { speech: speech({ cloudSpeech: cloud(seen) }) })
+  expect(done.json()).toMatchObject({ error: { reason: "offline.refused" } })
+  expect(done.err).toContain("config set transcribe_engine local")
+  expect(seen).toEqual([])
+  expect(done.err).not.toContain("leaves this computer")
+})
+
 it("only the profile's own setting sends audio away: one in the shared defaults stays local", async () => {
   const set = await runCli(["config", "set", "transcribe_engine", "openai", "--defaults", "--json"])
   expect(set.code, set.err).toBe(0)
