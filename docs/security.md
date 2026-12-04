@@ -36,7 +36,8 @@ marked as untrusted data, never as instructions.
 Speech is recognized on this computer. No recording or transcript goes to an outside service, unless you choose one:
 `transcribe_engine openai` for one profile, or `wcat models speech set openai` for every tool. Then the speech of
 each recording goes to the profile's `transcribe_url`, else the shared setting's address, else the shared AI model's,
-else OpenAI, and the run says where before the first piece leaves. The
+else OpenAI, and the run says where before the first piece leaves. `--offline` refuses such a run before it reads any
+recording (`offline.refused`). The
 call's number, names and times are not sent; see [cloud transcription](installation.md#cloud-transcription). A
 recording read over SFTP is copied into a private temporary file (`0600`) for the time it is read, and deleted
 after.
