@@ -13,7 +13,7 @@ promised, and which calls nobody answered, from Claude Code, Codex or any MCP cl
 [Discord](https://discord.gg/DebENqbRrJ)
 
 [![npm](https://img.shields.io/npm/v/@wirecat/asterisk-cli)](https://www.npmjs.com/package/@wirecat/asterisk-cli)
-[![CI](https://github.com/WireCatLabs/asterisk-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/WireCatLabs/asterisk-cli/actions/workflows/ci.yml)
+[![CI](https://github.com/WireCatLabs/asterisk-cli/actions/workflows/main.yml/badge.svg)](https://github.com/WireCatLabs/asterisk-cli/actions/workflows/main.yml)
 [![Node](https://img.shields.io/node/v/@wirecat/asterisk-cli)](https://nodejs.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/WireCatLabs/asterisk-cli/blob/main/LICENSE)
 
