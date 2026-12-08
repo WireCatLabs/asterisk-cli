@@ -22,7 +22,7 @@ the connection to the call records.
 | Not sure what is set up | Run `pbx doctor`. It reads no keyring and uses no network. |
 | `pbx` is not found | Open a new terminal, and check that npm's global folder is on `PATH`. |
 | `pbx` runs another program | Another tool took the name. Type `wcat-pbx` instead. |
-| "name a profile" | Put the profile first, as in `pbx office meetings list`, or set `PBX_PROFILE`. |
+| "name a profile" | Put the profile first, as in `pbx office meetings list`, or set `WCPBX_PROFILE`. |
 | `source.not-configured` | A profile that was never connected says so: connect it in WireCat Desktop, or set its source as [connect from the terminal](installation.md#connect-from-the-terminal) shows. Otherwise the message names the missing setting and the `config set` that fills it. |
 | `cdr.unknown-columns` | Master.csv has a column count `cdr_csv` never writes. Name the columns with `cdr_csv_columns`. |
 | Times are off by hours | Set `cdr_timezone` to the PBX's zone, or to `UTC` when `cdr.conf` has `usegmtime=yes`. Then `meetings sync --since-time` again: the records are updated, not doubled. |

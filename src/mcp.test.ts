@@ -56,7 +56,7 @@ it("doctor --online answers even when npm cannot be reached", async () => {
 })
 
 it("a denied command is offered as unavailable and refused before any request (WC-PERM-23)", async () => {
-  const file = join(process.env.PBX_CONFIG_DIR ?? "", "config.json")
+  const file = join(process.env.WCPBX_CONFIG_DIR ?? "", "config.json")
   mkdirSync(join(file, ".."), { recursive: true })
   writeFileSync(file, JSON.stringify({ profiles: { personal: { permissions: { "meetings.sync": "deny" } } } }))
   const opened: string[] = []

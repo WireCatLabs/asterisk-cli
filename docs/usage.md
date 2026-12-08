@@ -160,7 +160,7 @@ keeps the sync on a timer without cron: **Sync on a schedule** on the account.
 ## Find and read calls yourself
 
 A profile is the name you gave the phone system, the first word of every command. No profile is ever assumed, not
-even the only one: a command without one stops and lists the profiles on this computer. `PBX_PROFILE=office` sets it
+even the only one: a command without one stops and lists the profiles on this computer. `WCPBX_PROFILE=office` sets it
 for one shell session.
 
 ```sh

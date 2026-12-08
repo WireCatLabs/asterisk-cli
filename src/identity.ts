@@ -8,7 +8,7 @@ export const PACKAGE = "@wirecat/asterisk-cli"
 export const IDENTITY: AppIdentity = {
   command: "pbx",
   appName: "asterisk-cli",
-  envPrefix: "PBX",
+  envPrefix: "WCPBX",
   description: "Asterisk PBX calls and recordings as meetings: import the CDR, transcribe on this computer, search",
   version: VERSION,
   issues: "https://github.com/WireCatLabs/asterisk-cli/issues/new",

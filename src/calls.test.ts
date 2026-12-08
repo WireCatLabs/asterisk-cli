@@ -51,7 +51,7 @@ const details = async (id: string) => {
 beforeEach(freshFolders)
 
 afterEach(() => {
-  delete process.env.PBX_TOKEN
+  delete process.env.WCPBX_TOKEN
 })
 
 const externalIds = async () => {

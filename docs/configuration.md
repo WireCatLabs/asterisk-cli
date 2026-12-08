@@ -63,7 +63,7 @@ Only you change these: an agent that tries, over MCP or in a terminal, is refuse
 
 `permissions` decides what a command may do for this profile: `allow`, `ask`, `readonly` or `deny`, per command path
 (`meetings.sync`, `meetings.transcribe`, `tags.add`). What each level does, the built-in levels and what they mean
-for an agent are on [permissions](permissions.md). `PBX_READ_ONLY=1` refuses every command that changes your sign-in
+for an agent are on [permissions](permissions.md). `WCPBX_READ_ONLY=1` refuses every command that changes your sign-in
 or settings.
 
 ```sh

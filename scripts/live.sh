@@ -18,9 +18,9 @@ cleanup() {
 }
 trap cleanup EXIT
 
-export PBX_CONFIG_DIR="$work/config" PBX_STATE_DIR="$work/state" PBX_CACHE_DIR="$work/cache"
+export WCPBX_CONFIG_DIR="$work/config" WCPBX_STATE_DIR="$work/state" WCPBX_CACHE_DIR="$work/cache"
 export MESSAGING_STORE="$work/wirecat.db"
-unset PBX_TOKEN PBX_TOKEN_SFTP PBX_TOKEN_SSH OPENAI_API_KEY
+unset WCPBX_TOKEN WCPBX_TOKEN_SFTP WCPBX_TOKEN_SSH OPENAI_API_KEY
 # Only the CLI loses the keyring: docker reads its registry login over D-Bus.
 cli=(env DBUS_SESSION_BUS_ADDRESS=disabled: node "$root/dist/bin/pbx.js")
 password=$(node -e 'process.stdout.write(require("node:crypto").randomBytes(18).toString("base64url"))')
