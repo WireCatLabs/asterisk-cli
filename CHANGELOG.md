@@ -2,9 +2,9 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
-## 0.18.0 — 08.12.2026
+## 0.17.2 — 08.12.2026
 
-### Added
+### Fixed
 
 - **Search by meaning embeds on the GPU, 3-5x faster where a GPU answers.** `embeddinggemma-gpu` is the default text
   model now. The first use downloads it (334 MB) and llama.cpp (46-89 MB). The store moves to it one part per sync,
@@ -13,9 +13,6 @@ Notable changes to `@wirecat/asterisk-cli`. One section per version, newest firs
   WireCat tool's. A refused write names the line the owner runs to allow it.
 - **The MCP server runs calls side by side**: a search no longer waits behind a sync.
 - **`mcp add hermes`** adds pbx's MCP server to Hermes Agent.
-
-### Fixed
-
 - **pbx and wcat no longer embed one shared store again and again.** wcat moves a shared store to the new default
   model and drops the old vectors. pbx on the older core embedded them again, in a loop with wcat. pbx also reads a
   store that newer WireCat tools have migrated.
