@@ -23,13 +23,13 @@ longer key wins. Each key has a level: `deny`, `readonly`, `ask` or `allow`. `pb
 | Level | What happens |
 |---|---|
 | `deny` | The command is refused, a read too. |
-| `readonly` | Reads work. A command that changes something is refused. |
+| `readonly` | Nothing may change at the phone system, and `pbx` never changes it. What changes only this computer runs: a sync, tags, a transcription. A command that replaces or deletes your local data, such as `store migrate`, is refused. |
 | `ask` | The command asks first at a terminal. Without one it is refused unless `--yes` is given. **Over MCP it runs.** |
 | `allow` | The command runs without a question. |
 
 ```sh
 pbx office config set permissions.meetings.transcribe deny   # no recording is transcribed through this profile
-pbx office config set permissions.tags readonly              # marks can be read, never added or removed
+pbx office config set permissions.tags deny                  # no mark is read, added or removed
 pbx office config show                                       # each setting with where it came from
 ```
 
@@ -47,8 +47,8 @@ is broken.
 
 ## Agents and MCP
 
-Over MCP nobody is at a terminal to answer `ask`, so a command at `ask` goes ahead. Set `readonly` or `deny` for
-each command the agent must not run before you connect it, as [MCP](mcp.md#keep-the-agent-to-what-you-want) shows.
+Over MCP nobody is at a terminal to answer `ask`, so a command at `ask` goes ahead. Set `deny` for each command the
+agent must not run before you connect it, as [MCP](mcp.md#keep-the-agent-to-what-you-want) shows.
 
 The commands that change what a later run may do, such as `config set`, `config unset` and `skill install`, are not
 offered over MCP while `mcp.authority` is `deny`. An agent then cannot change a permission or a setting for you.

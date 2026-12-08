@@ -41,8 +41,11 @@ call then names its profile.
 The server has three tools:
 
 - `pbx_tools_search` finds a command by words, with its arguments and whether this profile lets it run.
-- `pbx_read` runs a command that only reads: `{ "command": "meetings list", "arguments": { "query": "title:*79161234567*" } }`.
-- `pbx_write` runs a command that changes something on this computer, such as `tags add`.
+- `pbx_read` runs a command that changes nothing at the phone system: `{ "command": "meetings list", "arguments": {
+  "query": "title:*79161234567*" } }`. That covers what only changes this computer too, such as `tags add`, a sync or
+  a transcription.
+- `pbx_write` runs a command that replaces your local store, such as `store migrate`. It refuses a command
+  `pbx_read` runs and names `pbx_read`.
 
 A command is named as on the command line, without the profile, and checks the same permission key. `session start`
 and `session end` are never offered: the agent asks you to run them in a terminal. The commands that change what a
@@ -59,8 +62,8 @@ call cannot instruct the agent.
 - `meetings transcribe` sends the speech of each recording to OpenAI when the profile has `transcribe_engine openai`.
 - `tags add` and `tags remove` change the marks that wcat and the other WireCat tools see.
 
-Over MCP nobody is at a terminal to answer `ask`, so set `readonly` or `deny` for each command the agent must not
-run:
+Over MCP nobody is at a terminal to answer `ask`. Since `pbx` never changes the phone system, `readonly` lets these
+run too: set `deny` for each command the agent must not run:
 
 ```sh
 pbx office config set permissions.meetings.transcribe deny
@@ -69,7 +72,7 @@ pbx office config set permissions.meetings.transcribe deny
 To make one server stricter than the profile, give it its own levels. They never loosen the profile:
 
 ```sh
-pbx office mcp add claude-code --allow-writes --permission tags=readonly
+pbx office mcp add claude-code --allow-writes --permission tags=deny
 pbx office mcp serve --permission meetings.transcribe=deny
 ```
 

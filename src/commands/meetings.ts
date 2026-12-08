@@ -9,7 +9,7 @@ import {
   type Body,
   baseContext,
   environmentOf,
-  fetchesOnly,
+  fileOptionOf,
   hasSharedContract,
   inCommandRun,
   itemOf,
@@ -24,7 +24,6 @@ import {
   overrideSharedContract,
   pagingOf,
   type RunOptions,
-  readsOverMcp,
   renderAnswer,
   runBudgetOf,
   snakeKeys,
@@ -314,7 +313,7 @@ export const meetingsMount = () => {
           import("../recordings.js"),
         ])
       // A command whose only write is a file (`meetings export --output`) leaves the store as it was.
-      const reads = metaOf(at).effects?.local === "read" || (readsOverMcp(at) && !fetchesOnly(at))
+      const reads = metaOf(at).effects?.local === "read" || fileOptionOf(at) !== undefined
       const { profile } = settings
       const { store, accountId } = await openProfileStore({
         app: IDENTITY,
