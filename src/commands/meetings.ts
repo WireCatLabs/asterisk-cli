@@ -9,6 +9,7 @@ import {
   type Body,
   baseContext,
   environmentOf,
+  fileOptionOf,
   hasSharedContract,
   inCommandRun,
   itemOf,
@@ -57,8 +58,6 @@ const pathOf = (command: Command): string[] =>
   command.parent?.parent ? [...pathOf(command.parent), command.name()] : [command.name()]
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value)
-// What cli-core marked with `newFileOutput`: `readsOverMcp` now also covers local writes, so it cannot tell them apart.
-const FILE_ONLY = new WeakSet<Command>()
 const LIST_KEYS = new Set(["items", "page", "limit", "hasMore", "meta"])
 const ITEM_KEYS = new Set(["item", "missing", "meta"])
 
@@ -155,10 +154,7 @@ export const meetingsMount = () => {
       return need().source()
     },
     inRun: inCommandRun,
-    newFileOutput: (command, option) => {
-      FILE_ONLY.add(command)
-      writesNewFileOnlyWith(command, option)
-    },
+    newFileOutput: writesNewFileOnlyWith,
     writeFile: writeNewFile,
     budgetOf: runBudgetOf,
     pagingOf,
@@ -317,7 +313,7 @@ export const meetingsMount = () => {
           import("../recordings.js"),
         ])
       // A command whose only write is a file (`meetings export --output`) leaves the store as it was.
-      const reads = metaOf(at).effects?.local === "read" || FILE_ONLY.has(at)
+      const reads = metaOf(at).effects?.local === "read" || fileOptionOf(at) !== undefined
       const { profile } = settings
       const { store, accountId } = await openProfileStore({
         app: IDENTITY,
