@@ -2,6 +2,15 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.18.0 — 08.12.2026
+
+### Changed — may break callers
+
+- **`readonly` stops only a change of the phone system, which `pbx` never makes.** A sync, tags, a transcription
+  and an export run under `readonly` and through `pbx_read` over MCP; `pbx_write` refuses them and names `pbx_read`.
+  `store migrate` stays a write. Set `deny` to keep an agent from a command
+  ([permissions](docs/permissions.md)).
+
 ## 0.17.2 — 08.12.2026
 
 ### Fixed
