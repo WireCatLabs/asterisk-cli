@@ -44,7 +44,7 @@ The server has three tools:
 - `pbx_read` runs a command that changes nothing at the phone system: `{ "command": "meetings list", "arguments": {
   "query": "title:*79161234567*" } }`. That covers what only changes this computer too, such as `tags add`, a sync or
   a transcription.
-- `pbx_write` runs a command that replaces or repairs your local store, such as `store migrate`. It refuses a command
+- `pbx_write` runs a command that replaces your local store, such as `store migrate`. It refuses a command
   `pbx_read` runs and names `pbx_read`.
 
 A command is named as on the command line, without the profile, and checks the same permission key. `session start`
