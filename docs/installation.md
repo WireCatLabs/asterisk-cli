@@ -438,7 +438,7 @@ The run still needs one local speech model downloaded (`pbx models download giga
 cuts the speech into pieces comes with it. Without the key, the run stops before it reads a recording. A call that
 fails is listed with the service, the cause and `fix`, the command that fixes it; a refused key, no credit left or a
 service out of reach stops the run there.
-`PBX_READ_ONLY=1` refuses cloud transcription, and so does WireCat's shared local-only switch when it is on. Recording a call and sending it to
+`WCPBX_READ_ONLY=1` refuses cloud transcription, and so does WireCat's shared local-only switch when it is on. Recording a call and sending it to
 a service may need the consent of the people on it; see [security](security.md#recordings-and-consent).
 `config set transcribe_engine local` turns it off again.
 

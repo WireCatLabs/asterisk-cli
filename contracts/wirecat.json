@@ -976,7 +976,7 @@
     "storeReset": null,
     "storage": {
       "app": "asterisk-cli",
-      "env": "PBX"
+      "env": "WCPBX"
     },
     "settings": null,
     "accountRemove": {

@@ -31,7 +31,7 @@ const MYSQL = {
   extension_names: "103=Vera Orlova",
 }
 
-const configFile = () => join(process.env.PBX_CONFIG_DIR as string, "config.json")
+const configFile = () => join(process.env.WCPBX_CONFIG_DIR as string, "config.json")
 
 /** The file may get the shared defaults on the first run; the profile itself is written only by a passed check. */
 const profileSaved = () =>

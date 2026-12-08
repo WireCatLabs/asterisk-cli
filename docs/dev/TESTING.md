@@ -42,10 +42,10 @@ is needed: each call is a pair of Asterisk's own channels, and every side plays 
 
 The CDR goes to `Master.csv` and to Postgres, in FreePBX's `cdr` table with `recordingfile`, where the user
 `pbx_reader` (password `pbx-dev-read`, a test one for this container only) can only read. Recordings land under
-FreePBX's dated folders in `~/.cache/asterisk-dev-pbx` (`PBX_DEV_DATA` moves it). The PBX runs in the computer's time
+FreePBX's dated folders in `~/.cache/asterisk-dev-pbx` (`WCPBX_DEV_DATA` moves it). The PBX runs in the computer's time
 zone, as `pbx` assumes when `cdr_timezone` is not set. The script prints the `pbx` settings for both sources, for the
 CLI or for WireCat Desktop. `bin/dev-pbx calls` makes the calls again, `bin/dev-pbx down` removes the containers, and
-`PBX_DEV_NAME` with `PBX_DEV_DB_PORT` runs a second stand beside the first.
+`WCPBX_DEV_NAME` with `WCPBX_DEV_DB_PORT` runs a second stand beside the first.
 
 - A recording younger than two minutes is left for the next sync, which still reads it: sync reads the last six hours
   again.

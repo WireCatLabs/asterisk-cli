@@ -174,13 +174,13 @@ pbx office session end               # forget the passwords; the imported calls 
 A profile on a local or mounted `Master.csv` needs no password. A database profile asks for the password of a
 read-only user once, checks it, and keeps it in the system keyring. A profile that also signs in to SSH or SFTP with a
 password asks for that one too, and keeps both in the same keyring entry. Where the keyring fails, it uses a private
-file and says so once. `PBX_TOKEN` in the environment is read first.
+file and says so once. `WCPBX_TOKEN` in the environment is read first.
 
 ## Settings and permissions
 
 The settings of each source are in [install and connect](https://github.com/WireCatLabs/asterisk-cli/blob/main/docs/installation.md), and `pbx office config show` lists
 them. Each command has a permission key, its path: `meetings.sync`, `meetings.transcribe`. Each is `allow`, `ask`,
-`readonly` or `deny`. `PBX_READ_ONLY=1` refuses every command that changes your sign-in or settings.
+`readonly` or `deny`. `WCPBX_READ_ONLY=1` refuses every command that changes your sign-in or settings.
 
 More: [settings](https://github.com/WireCatLabs/asterisk-cli/blob/main/docs/configuration.md).
 

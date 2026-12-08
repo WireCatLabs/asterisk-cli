@@ -5,7 +5,7 @@
 Every command, option and exit code, generated from the program itself. For the same list as JSON, run
 `pbx commands --json`.
 
-**The first word is the profile**, a name you choose: `pbx personal config show`. `PBX_PROFILE`
+**The first word is the profile**, a name you choose: `pbx personal config show`. `WCPBX_PROFILE`
 does the same for a whole shell session. No profile is assumed: a command that uses an account stops without one and
 lists the profiles on this computer.
 
@@ -73,7 +73,7 @@ pbx session start [options]
 
 ### `pbx session status`
 
-show which password this profile's source needs and where it comes from: PBX_TOKEN, the keyring or a file, never the password; --check reads the newest call records to prove it works
+show which password this profile's source needs and where it comes from: WCPBX_TOKEN, the keyring or a file, never the password; --check reads the newest call records to prove it works
 
 ```sh
 pbx session status [options]

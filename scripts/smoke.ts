@@ -70,12 +70,12 @@ try {
     NODE_OPTIONS: "",
     HOME: temp,
     DBUS_SESSION_BUS_ADDRESS: "disabled:",
-    PBX_CONFIG_DIR: join(temp, "config"),
-    PBX_STATE_DIR: join(temp, "state"),
-    PBX_CACHE_DIR: join(temp, "cache"),
+    WCPBX_CONFIG_DIR: join(temp, "config"),
+    WCPBX_STATE_DIR: join(temp, "state"),
+    WCPBX_CACHE_DIR: join(temp, "cache"),
     WIRECAT_STATE_DIR: join(temp, "wirecat"),
     MESSAGING_STORE: join(temp, "never-owner.db"),
-    PBX_NO_UPDATE_CHECK: "1",
+    WCPBX_NO_UPDATE_CHECK: "1",
   }
   const bin = join(installed, "node_modules", name, "dist/bin/pbx.js")
   const run = (args: string[]) =>

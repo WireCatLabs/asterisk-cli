@@ -8,18 +8,18 @@
 #   bin/dev-pbx down    # remove the containers; the call files stay in the data folder
 #
 # The CDR goes both to Master.csv and to Postgres (FreePBX's cdr table, user pbx_reader, read only).
-# PBX_DEV_DATA moves the data folder (default ~/.cache/asterisk-dev-pbx), PBX_DEV_DB_PORT the database port (54329),
-# PBX_DEV_NAME names the containers, for a second stand beside the first.
+# WCPBX_DEV_DATA moves the data folder (default ~/.cache/asterisk-dev-pbx), WCPBX_DEV_DB_PORT the database port (54329),
+# WCPBX_DEV_NAME names the containers, for a second stand beside the first.
 set -eu
 
 image=andrius/asterisk:22.10.1_alpine-3.24
 db_image=postgres:17-alpine
-name=${PBX_DEV_NAME:-asterisk-dev-pbx}
+name=${WCPBX_DEV_NAME:-asterisk-dev-pbx}
 db=$name-db
 net=$name
-port=${PBX_DEV_DB_PORT:-54329}
+port=${WCPBX_DEV_DB_PORT:-54329}
 root=$(cd "$(dirname "$0")/.." && pwd)
-data=${PBX_DEV_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/asterisk-dev-pbx}
+data=${WCPBX_DEV_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/asterisk-dev-pbx}
 
 in_pbx() { docker exec -u root "$name" sh -c "$1"; }
 

@@ -59,5 +59,5 @@ offered over MCP while `mcp.authority` is `deny`. An agent then cannot change a 
   opened read-only and sends only a `SELECT`. See [security](security.md).
 - **Cloud transcription is a choice for one profile.** `transcribe_engine` is read from the profile's own settings
   only, so a value in `defaults` sends no profile's recordings away.
-- **`PBX_READ_ONLY=1`** refuses every command that changes your sign-in or settings.
+- **`WCPBX_READ_ONLY=1`** refuses every command that changes your sign-in or settings.
 - **No password reaches the agent.** `session start` and `session end` are never offered over MCP.
