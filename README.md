@@ -62,7 +62,8 @@ In [WireCat Desktop](https://wirecat.dev/en/download), add Asterisk from the too
 the CDR database. Or in a terminal:
 
 ```sh
-npm install -g @wirecat/asterisk-cli
+pnpm add -g @wirecat/asterisk-cli   # or: npm install -g @wirecat/asterisk-cli
+pbx skill install                    # the agent skill, for Claude Code, Codex, Gemini CLI and OpenClaw
 pbx office config set cdr_csv_path /var/log/asterisk/cdr-csv/Master.csv
 pbx office config set recordings_path /var/spool/asterisk/monitor
 pbx office config set cdr_timezone Europe/Moscow
@@ -97,7 +98,7 @@ pbx office mcp add claude-code   # or: codex
 ```
 
 `meetings sync`, `meetings transcribe`, `meetings embed` and `tags add` change the local store, so `mcp add` says how
-many tools may write; `pbx config set writes off` turns writes off. The profile's permissions decide what an agent may run. Text from a call, such as a
+many tools may write. `pbx config set writes off` turns writes off. The profile's permissions decide what an agent may run. Text from a call, such as a
 transcript, a caller name or a phone number, is marked `untrusted`, so the agent reads it as data, never as
 instructions. `session start` and `session end` are never offered to an agent.
 
