@@ -1,0 +1,10 @@
+[
+  {
+    "group": "shared-roots",
+    "rule": "same-path-contract",
+    "target": "drive+max+pbx+tg+wa+zm mcp add: summary",
+    "expected": "drive: \"add this profile's local MCP server to Codex, Claude Code or Hermes Agent\", max: \"add this profile's local MCP server to Codex, Claude Code or Hermes Agent\", pbx: \"add this profile's local MCP server to Codex, Claude Code or Hermes Agent,…\", tg: \"add this profile's local MCP server to Codex, Claude Code or Hermes Agent,…\", wa: \"add this profile's local MCP server to Codex, Claude Code or Hermes Agent\", zm: \"add this profile's local MCP server to Codex, Claude Code or Hermes Agent\"",
+    "reason": "cli-core 3.20 says in mcp add's summary how many tools may write; drive, max, wa and zm are still published on cli-core 3.19. The summary is cli-core's, so this entry goes once they ship on 3.20",
+    "review_after": "2026-12-23"
+  }
+]
