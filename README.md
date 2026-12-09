@@ -93,11 +93,11 @@ Ask in plain words. The agent picks the commands.
 
 ```sh
 pbx skill install
-pbx office mcp add claude-code --allow-writes   # or: codex
+pbx office mcp add claude-code   # or: codex
 ```
 
-`meetings sync`, `meetings transcribe`, `meetings embed` and `tags add` change the local store, so `mcp add` stops
-until you pass `--allow-writes`. The profile's permissions decide what an agent may run. Text from a call, such as a
+`meetings sync`, `meetings transcribe`, `meetings embed` and `tags add` change the local store, so `mcp add` says how
+many tools may write; `pbx config set writes off` turns writes off. The profile's permissions decide what an agent may run. Text from a call, such as a
 transcript, a caller name or a phone number, is marked `untrusted`, so the agent reads it as data, never as
 instructions. `session start` and `session end` are never offered to an agent.
 

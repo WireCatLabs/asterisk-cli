@@ -22,11 +22,12 @@ first: over MCP a command at `ask` goes ahead.
 ## Add pbx to an agent
 
 ```sh
-pbx office mcp add claude-code --allow-writes   # or codex
-pbx office mcp check                            # the handshake and the tool list, as the client sees them
+pbx office mcp add claude-code   # or codex
+pbx office mcp check             # the handshake and the tool list, as the client sees them
 ```
 
-`--allow-writes` says you know the profile offers commands that change something, such as `tags add`. For Claude Desktop, Cursor and other clients, `pbx office mcp config` prints the `mcpServers` entry to
+`mcp add` says how many of the profile's tools may change something, such as `tags add`, and how to turn writes off
+(`pbx config set writes off`). For Claude Desktop, Cursor and other clients, `pbx office mcp config` prints the `mcpServers` entry to
 paste into their settings, with full paths, and writes nothing. By hand, for Claude Code:
 
 ```sh
@@ -72,7 +73,7 @@ pbx office config set permissions.meetings.transcribe deny
 To make one server stricter than the profile, give it its own levels. They never loosen the profile:
 
 ```sh
-pbx office mcp add claude-code --allow-writes --permission tags=deny
+pbx office mcp add claude-code --permission tags=deny
 pbx office mcp serve --permission meetings.transcribe=deny
 ```
 
