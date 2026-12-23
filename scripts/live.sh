@@ -126,7 +126,7 @@ check() {
   count "$profile" 5
   "${cli[@]}" "$profile" meetings sync --since-time 2026-10-01T00:00:00Z --json >/dev/null
   count "$profile" 5
-  "${cli[@]}" "$profile" session end --json >/dev/null
+  "${cli[@]}" "$profile" session end --credential-storage file --json >/dev/null
 }
 
 port() { docker port "$1" "$2" | head -1 | sed 's/.*://'; }
@@ -157,7 +157,7 @@ done
   const { item } = JSON.parse(require("fs").readFileSync(0, "utf8"))
   const names = Object.fromEntries(item.employees.map(({ extension, name }) => [extension, name]))
   if (names["103"] !== "Vera Set" || names["101"] !== "Oleg Set") throw new Error(JSON.stringify(names))'
-"${cli[@]}" live-cdronly session end --json >/dev/null
+"${cli[@]}" live-cdronly session end --credential-storage file --json >/dev/null
 check live-postgres "cdr_source postgres" "db_host 127.0.0.1" "db_port $(port "$run-postgres" 5432)" \
   "db_name asteriskcdrdb" "db_user reader"
 
@@ -185,7 +185,7 @@ incoming=$("${cli[@]}" live-sftp meetings list --limit 100 --json | node -e '
   console.log(list.items.find(({ title }) => title === "+79000000001 → 101").id)')
 "${cli[@]}" live-sftp meetings show "$incoming" --json | grep -q '"kind":"recording"' ||
   { echo "no recording linked over SFTP" >&2; exit 1; }
-"${cli[@]}" live-sftp session end --json >/dev/null
+"${cli[@]}" live-sftp session end --credential-storage file --json >/dev/null
 
 if printf 'wrong\n' | "${cli[@]}" live-postgres session start --credential-storage file --json >"$work/wrong.json" 2>&1; then
   echo "a wrong password was accepted" >&2
@@ -222,7 +222,7 @@ tunneled=$("${cli[@]}" live-tunnel meetings list --limit 100 --json | node -e '
 "${cli[@]}" live-tunnel meetings show "$tunneled" --json | grep -q '"kind":"recording"' ||
   { echo "no recording linked over SFTP beside the tunnel" >&2; exit 1; }
 "${cli[@]}" live-tunnel session status --check --json | grep -q '"verified":true'
-"${cli[@]}" live-tunnel session end --json >/dev/null
+"${cli[@]}" live-tunnel session end --credential-storage file --json >/dev/null
 
 # The setup flow, as WireCat Desktop runs it: every answer as one JSON line on stdin, saved only after the check reads
 # MariaDB through the tunnel with the files over SFTP. Passwords go through printf, a builtin, never an argument.
@@ -256,7 +256,7 @@ if printf '%s\n' "$moved" | "${cli[@]}" live-setup setup apply --json >"$work/mo
   exit 1
 fi
 grep -q '"param":"db"' "$work/moved.json"
-"${cli[@]}" live-setup session end --json >/dev/null
+"${cli[@]}" live-setup session end --credential-storage file --json >/dev/null
 
 # The calls' numbers and marks, from the store the CSV profile filled.
 "${cli[@]}" live-csv stats calls show --since-time 2026-10-01 --json | node -e '
