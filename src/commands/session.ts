@@ -207,7 +207,7 @@ const endCommand = () =>
     .action(function (this: Command) {
       refuseUnderReadOnly(this, "session end")
       const { profile, secrets } = contextOf(this)
-      answer(this, { profile, ended: secrets.remove(profile), calls: "retained" })
+      answer(this, { profile, ended: secrets.end(profile), calls: "retained" })
     })
 
 const listCommand = () =>

@@ -95,6 +95,19 @@ it("session start keeps a password in a file when told, and session end forgets 
   await configure({ cdr_source: "csv" })
 })
 
+it("session end fails on a locked keyring, which may still hold the password", async () => {
+  const dead = (): never => {
+    throw new Error("keyring locked")
+  }
+  const ended = await runCli(["office", "session", "end", "--json"], {
+    keyring: { get: dead, set: dead, delete: dead },
+  })
+  expect(ended.code).toBe(12)
+  // The keyring warning comes first on stderr.
+  const error = JSON.parse(ended.err.slice(ended.err.indexOf('{"error"'))).error
+  expect(error).toMatchObject({ reason: "credentials.unreachable" })
+})
+
 it("models list names the speech models", async () => {
   const listed = await runCli(["models", "list", "--json"])
   expect(listed.code, listed.err).toBe(0)
