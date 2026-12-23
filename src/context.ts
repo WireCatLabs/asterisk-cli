@@ -184,7 +184,10 @@ export const openSource = async (command: Command, given?: Passwords, checking?:
   const files = await filesFor(source, environment, { profile, offline: settings.offline, password: passwords.sftp })
   const opened: { close(): Promise<void> }[] = [files]
   const closeAll = async () => {
-    for (const one of opened.reverse()) await one.close().catch(() => undefined)
+    for (const one of opened.reverse())
+      await one.close().catch(() => {
+        // One that does not close must not keep the others open, or hide the command's own result.
+      })
   }
   try {
     const tunnel = await tunnelFor(source, environment, { profile, password: passwords.ssh })
