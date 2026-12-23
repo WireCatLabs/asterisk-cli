@@ -387,8 +387,9 @@ pbx models download gigaam-v3       # Russian; models list shows the others
 pbx office meetings transcribe --max-meetings 50
 ```
 
-Recognition runs on this computer, and the recordings are not sent anywhere. A recording already transcribed is not
-read again unless the file changed; `--replace` transcribes again. A recording on the phone system is copied over
+Recognition runs on this computer, and the recordings are not sent anywhere. A call that
+already has a transcript is not heard again; `--replace` transcribes it again. A transferred call can have one
+recording per leg: they are read one after another into one transcript. A recording on the phone system is copied over
 SFTP into a private temporary file for the time it is read, and deleted after.
 
 A recording can be up to one hour long. A WAV, GSM or M4A file can be of any size; an MP3, Ogg or FLAC file can be up
