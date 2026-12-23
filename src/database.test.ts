@@ -64,7 +64,7 @@ it("session start gives up on an open pipe that sends no password after 30 secon
   }
 })
 
-it("syncs the CDR table from six hours before the cursor, in the CDR's own wall time", async () => {
+it("syncs the CDR table from twelve hours before the cursor, in the CDR's own wall time", async () => {
   const table = fakeTable()
   const keyring = memoryKeyring()
   expect(
@@ -75,7 +75,7 @@ it("syncs the CDR table from six hours before the cursor, in the CDR's own wall 
     sql: table.open,
   })
   expect(synced.code, synced.err).toBe(0)
-  expect(table.asked.at(-1)).toBe("2026-10-31 06:30:00")
+  expect(table.asked.at(-1)).toBe("2026-10-31 00:30:00")
   const listed = await runCli(["office", "meetings", "list", "--json"], { keyring })
   expect((listed.json().items as { title: string }[]).map(({ title }) => title).sort()).toEqual([
     "+79000000001 → 101",
