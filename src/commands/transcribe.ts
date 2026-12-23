@@ -110,7 +110,7 @@ export const transcribeCommand = (deps: TranscribeDeps): Command => {
     .argument("[query...]", `field:value terms that pick the calls (default ${DEFAULT_QUERY}) — the fields are below`)
     .addHelpText(
       "after",
-      `\nThe calls the query names that have a recording and no transcript yet, newest first, at most ` +
+      `\nThe calls the query names that have a recording and no transcript yet, newest first and those that failed before last, at most ` +
         `--max-meetings of them; without a query, ${DEFAULT_QUERY}. A call with a transcript is not heard again ` +
         `without --replace. WAV, GSM and M4A recordings need ffmpeg. A recording longer than one hour, or an ` +
         `MP3, Ogg or FLAC file larger than ${LARGEST_COMPRESSED / 1024 / 1024} MB, is not transcribed. A call that ` +
@@ -154,30 +154,40 @@ export const transcribeCommand = (deps: TranscribeDeps): Command => {
     const sides = sourceOf(context.settings).recordingSides
     // Unbounded: run() already stops this cooperative command at its deadline by its signal, and it answers with what
     // it finished; the run's own deadline would throw that answer away instead.
-    const report = await context.run(
-      () =>
-        transcribeCalls(
-          {
-            store: deps.store(),
-            accountId: deps.accountId(),
-            files: deps.files,
-            decode: async (path) => (await speech.decodeChannelsFile(path, { maxBytes: LARGEST_COMPRESSED })).channels,
-            recognize: (pcm) => engine.recognize(pcm),
-            recognition: engine.recognition,
-            engine,
-            sides,
-          },
-          {
-            query,
-            limit,
-            ...(replace ? { replace } : {}),
-            progress: deps.progress,
-            ...(signal ? { signal } : {}),
-            budget: runBudgetOf(this),
-          },
-        ),
-      { unbounded: true },
-    )
+    const run = await core.transcriptionRun({
+      app: IDENTITY,
+      profile: context.settings.profile,
+      env,
+      ...(signal ? { signal } : {}),
+    })
+    const report = await context
+      .run(
+        () =>
+          transcribeCalls(
+            {
+              store: deps.store(),
+              accountId: deps.accountId(),
+              files: deps.files,
+              decode: async (path) =>
+                (await speech.decodeChannelsFile(path, { maxBytes: LARGEST_COMPRESSED })).channels,
+              recognize: (pcm) => engine.recognize(pcm),
+              recognition: engine.recognition,
+              engine,
+              run,
+              sides,
+            },
+            {
+              query,
+              limit,
+              ...(replace ? { replace } : {}),
+              progress: deps.progress,
+              ...(signal ? { signal } : {}),
+              budget: runBudgetOf(this),
+            },
+          ),
+        { unbounded: true },
+      )
+      .finally(run.end)
     deps.write(report, this)
   })
 }

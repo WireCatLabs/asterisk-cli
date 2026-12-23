@@ -15,6 +15,7 @@ import {
   type Pcm,
   type RunBudget,
   type TranscriptionEngine,
+  type TranscriptionRun,
   transcribeMeeting,
 } from "@wirecat/cli-core"
 import {
@@ -73,6 +74,8 @@ export interface TranscribePorts {
   recognize: Recognize
   recognition: Recognition
   engine: Pick<TranscriptionEngine, "label" | "failure">
+  /** This run's hold on the profile, which remembers what failed and puts it last in the queue. */
+  run: Pick<TranscriptionRun, "queue" | "failed" | "transcribed">
   /** Which side is on which channel of a stereo recording, when the owner set `recordings_channels`. */
   sides?: readonly RecordingSide[] | null
 }
@@ -122,7 +125,10 @@ const localRecording = async (files: FileAccess, path: string): Promise<LocalRec
   return { path: copy, hash: hash.digest("hex"), size, dispose }
 }
 
-/** Calls the query names that have a recording and no transcript yet, newest first; one that fails is reported. */
+/**
+ * Calls the query names that have a recording and no transcript yet, newest first, those that failed before last; one
+ * that fails is reported.
+ */
 export const transcribeCalls = async (
   ports: TranscribePorts,
   options: TranscribeOptions,
@@ -140,14 +146,21 @@ export const transcribeCalls = async (
     engine: ports.engine.label,
     fix,
   })
-  const pending = []
+  const waiting = []
   for (const call of calls) {
     const details = await store.meeting(call.id)
     if (!details || (!options.replace && details.transcripts.length > 0)) continue
     const recordings = recordingsOf(details.attachments)
-    if (recordings.length) pending.push({ call, recordings, speakers: speakersOf(details, ports.sides ?? null) })
+    if (recordings.length)
+      waiting.push({
+        externalId: call.externalId,
+        call,
+        recordings,
+        speakers: speakersOf(details, ports.sides ?? null),
+      })
     else report.failed.push(failed(call.id, "recording.missing", "the call has no recording"))
   }
+  const pending = ports.run.queue(waiting)
   const shown = Math.min(pending.length, options.limit)
   for (const [index, { call, recordings, speakers }] of pending.entries()) {
     const spent = index >= options.limit
@@ -178,6 +191,7 @@ export const transcribeCalls = async (
         { accountId, externalId: call.externalId, now: (options.now ?? Date.now)() },
         { apply: true },
       )
+      ports.run.transcribed(call.externalId)
       report.transcribed++
       report.audio_ms += call.durationMs ?? 0
       options.progress?.(`${index + 1}/${shown} meeting ${call.id} transcribed`)
@@ -196,7 +210,8 @@ export const transcribeCalls = async (
       report.failed.push(failed(call.id, reason, message, known?.fix ?? null))
       options.progress?.(`${index + 1}/${shown} meeting ${call.id} failed: ${reason}`)
       // The same cause would refuse every call after it, each after its own retries.
-      if (known?.stopsRun) {
+      if (!known?.stopsRun) ports.run.failed(call.externalId)
+      else {
         report.remaining = pending.length - index - 1
         report.stopped = true
         options.progress?.(`stopped: ${message}`)
