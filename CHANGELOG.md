@@ -2,6 +2,42 @@
 
 Notable changes to `@wirecat/asterisk-cli`. One section per version, newest first.
 
+## 0.21.1 — 23.12.2026
+
+### Fixed
+
+- **`meetings sync` says when it is not complete.** A call that could not be saved, or a recordings folder the user may
+  not read, was only a line in `warnings` beside `complete: true`. The answer now has `failed`, the number of such
+  calls, `complete: false` and `issues`. The exit code stays 0, and the next sync tries those calls again.
+- **A call that cannot be transcribed no longer holds the queue.** A silent recording was first in every run and used
+  up `--max-meetings`, so older calls were never reached. A call that failed now comes after the others.
+- **Two `meetings transcribe` runs of one profile at once are refused** (`file.locked`). They heard the same calls
+  twice, and a cloud service was paid twice.
+- **`meetings sync` keeps the calls of a `Master.csv` without `uniqueid`.** With Asterisk's default columns
+  (`loguniqueid` off) the sync saved every call and then marked it deleted, so `meetings list` was empty while the
+  answer named the calls as synced. To bring them back, run once `meetings sync --since-time <the first day you
+  need>`.
+- **A sync no longer cuts a transferred call.** When the sync's window began between two legs of a call, the stored
+  call was replaced by its last legs: a later start, a shorter talk and only the last employee. The sync now also
+  reads the records of the six hours before its window, for the calls that go on into it. A call cut earlier is
+  repaired by `meetings sync --since-time <a time before that call>`.
+- **A call over the end of summer time is saved.** Its end reads as earlier than its start, and the sync refused it
+  with "Meeting ends before it starts". Its length now comes from the CDR's `duration`.
+- **`meetings transcribe` reads every recording of a call.** A transferred call can have one recording per leg, and
+  only the first was transcribed, without a word about the others. They are now one transcript, one after another. For
+  a call transcribed before, run `meetings transcribe id:<call> --replace`.
+- **A transcribe that runs out of time answers.** At `--timeout` the command failed and did not say which calls were
+  done, though their transcripts were saved. It now stops shortly before the limit, says `complete: false` and names
+  the next step.
+- **`session list` shows every profile when the keyring is locked.** A profile whose password cannot be read has
+  `signed_in: null` and an `error`; before, the whole list failed.
+- **A recording deleted while its folder is read no longer hides the others** from that sync.
+- The help and the docs no longer say that a changed recording is transcribed again by itself. `--replace` does that.
+- **`session end` fails when the keyring is locked and may still hold the sign-in** (`credentials.unreachable`). It printed `ended: []` and exited 0, and the sign-in was there again after the unlock.
+- **`meetings sync --since-time` later than the last sync loses nothing.** The calls between the two were never fetched. To fetch what an earlier run left out, run `meetings sync --since-time <a time before the gap>` once.
+- **A sync that stops at its time limit goes on from the first call it did not reach**, so a busy stretch no longer stops it at the same calls each time.
+- cli-core 3.23.0 (from 3.22.0) and cli-base 3.9.0.
+
 ## 0.21.0 — 14.12.2026
 
 ### Changed — may break callers
