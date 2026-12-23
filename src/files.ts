@@ -52,12 +52,18 @@ export const localFiles = (): FileAccess => ({
     try {
       const entries = await readdir(folder, { withFileTypes: true })
       const files = entries.filter((entry) => entry.isFile())
-      return await Promise.all(
+      const found = await Promise.all(
         files.map(async ({ name }) => {
-          const found = await stat(join(folder, name))
-          return { path: join(folder, name), name, size: found.size, mtimeMs: found.mtimeMs }
+          const path = join(folder, name)
+          // One file moved away since the folder was read is no reason to miss the others.
+          const entry = await stat(path).catch((error: unknown) => {
+            if (missing(error)) return null
+            throw error
+          })
+          return entry && { path, name, size: entry.size, mtimeMs: entry.mtimeMs }
         }),
       )
+      return found.filter((entry) => entry !== null)
     } catch (error) {
       if (missing(error)) return []
       throw unreadable(error)
