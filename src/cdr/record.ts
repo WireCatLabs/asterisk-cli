@@ -101,15 +101,22 @@ export const cdrRow = (row: RawRow, zone: string): CdrRow => {
   const sequence = numberOf(row.sequence)
   const durationSec = numberOf(row.duration)
   const billSec = numberOf(row.billsec)
-  const end = timeIn(row.end, zone)
+  // The clock shows one hour twice when summer time ends, so an end or answer in it may read an hour off: the CDR's own
+  // lengths tell. Within a minute they differ only by rounding, and the end as written is the more exact.
+  const written = timeIn(row.end, zone)
+  const counted = durationSec === null ? null : start + durationSec * 1000
+  const end = written !== null && (counted === null || Math.abs(written - counted) < 60_000) ? written : counted
+  const answered = timeIn(row.answer, zone)
+  const answer =
+    answered !== null && answered < start && end !== null && billSec !== null ? end - billSec * 1000 : answered
   return {
     id: uniqueid ? `${uniqueid}#${sequence ?? digest(row)}` : `row-${digest(row)}`,
     uniqueid,
     linkedid: textOf(row.linkedid),
     sequence,
     start,
-    answer: timeIn(row.answer, zone),
-    end: end ?? (durationSec === null ? null : start + durationSec * 1000),
+    answer,
+    end,
     durationMs: durationSec === null ? null : durationSec * 1000,
     billMs: billSec === null ? null : billSec * 1000,
     src: textOf(row.src),

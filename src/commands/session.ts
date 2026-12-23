@@ -207,7 +207,7 @@ const endCommand = () =>
     .action(function (this: Command) {
       refuseUnderReadOnly(this, "session end")
       const { profile, secrets } = contextOf(this)
-      answer(this, { profile, ended: secrets.remove(profile), calls: "retained" })
+      answer(this, { profile, ended: secrets.end(profile), calls: "retained" })
     })
 
 const listCommand = () =>
@@ -230,11 +230,20 @@ const listCommand = () =>
         ...(environment.keyring ? { keyring: environment.keyring } : {}),
         warn: outputFor(this).renderer.warn,
       })
-      const items = profilesHere(IDENTITY, configuredProfiles, env).map((profile) => ({
-        profile,
-        signed_in: readyToRead(profile, env, environment.keyring),
-        password_from: tokens.read(profile)?.source ?? null,
-      }))
+      const items = profilesHere(IDENTITY, configuredProfiles, env).map((profile) => {
+        try {
+          const password = tokens.read(profile)
+          return {
+            profile,
+            signed_in: readyToRead(profile, env, environment.keyring),
+            password_from: password?.source ?? null,
+          }
+        } catch (error) {
+          // A locked keyring must not hide the other profiles.
+          if (!(error instanceof CliError)) throw error
+          return { profile, signed_in: null, password_from: null, error: error.message }
+        }
+      })
       renderAnswer(
         this,
         outputFor(this),

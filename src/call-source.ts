@@ -222,9 +222,14 @@ const recordingOf = (found: Recording, durationMs: number | null, where: string)
  * the metadata. Its people are the outside party and each extension that talked; its attachments are the recordings of
  * its legs, by their paths. A file is never copied, changed or deleted.
  */
-/** A call source that also tells which CDR rows it read into calls, and from when. */
+/** The CDR rows a sync read, each with the call it is part of, and when the first of those calls began. */
+export interface ReadRows {
+  callOfRow: ReadonlyMap<string, string>
+  since: number | null
+}
+
 export interface CallSource extends MeetingSource {
-  read(): { rowIds: ReadonlySet<string>; since: number | null }
+  read(): ReadRows
 }
 
 export const callSource = (rows: CdrRows, options: CallSourceOptions & { where: string }): CallSource => {
@@ -243,7 +248,7 @@ export const callSource = (rows: CdrRows, options: CallSourceOptions & { where: 
     read: () => {
       const calls = [...seen.values()]
       return {
-        rowIds: new Set(calls.flatMap(({ legs }) => legs.map(({ row }) => row.id))),
+        callOfRow: new Map(calls.flatMap(({ id, legs }) => legs.map(({ row }) => [row.id, id] as const))),
         since: calls.length
           ? calls.reduce((least, call) => Math.min(least, call.start), Number.POSITIVE_INFINITY)
           : null,
@@ -253,9 +258,13 @@ export const callSource = (rows: CdrRows, options: CallSourceOptions & { where: 
     name: "Asterisk",
     overlapMs: OVERLAP_MS,
     meetings: async (since) => {
-      const read = await rows.rows(Date.parse(since))
+      const from = Date.parse(since)
+      // A window that starts between two legs would save the call as its tail, over the whole call stored before.
+      const read = await rows.rows(from - OVERLAP_MS)
       if (read.skipped > 0) options.skipped?.(read.skipped)
-      const calls = callsOf(read.rows, options.extension)
+      const calls = callsOf(read.rows, options.extension).filter(({ legs }) =>
+        legs.some(({ row }) => row.start >= from),
+      )
       // Unreadable names are told by the setup check and session start, never by a sync, which runs from cron too.
       const directory = (await rows.names?.()) ?? []
       // Later wins: the caller ID, then the PBX's own names, then the owner's. Every sync lays them again, so a name
@@ -318,18 +327,22 @@ const staffOf = (call: PhoneCall) => [...new Set([...(call.placedBy ? [call.plac
 
 /**
  * Marks deleted the meetings 0.3.0 and older kept per CDR row, `<uniqueid>#<sequence>`, for the rows this sync read
- * into whole calls. An older call stays as it was until a sync reads its rows again, so none goes missing.
+ * into whole calls. An older call stays as it was until a sync reads its rows again, so none goes missing. A row
+ * without a uniqueid or linkedid is its own call under the same id, and a call that was not saved replaces nothing.
  */
 export const retireRowMeetings = async (
   store: MeetingStore,
   accountId: number,
-  read: { rowIds: ReadonlySet<string>; since: number | null },
+  { callOfRow, since }: ReadRows,
   now: number,
 ): Promise<number> => {
-  if (read.since === null || read.rowIds.size === 0) return 0
-  const old = (await store.meetings({ accountId, since: read.since })).filter(({ externalId }) =>
-    read.rowIds.has(externalId),
-  )
+  if (since === null) return 0
+  const stored = await store.meetings({ accountId, since })
+  const saved = new Set(stored.map(({ externalId }) => externalId))
+  const old = stored.filter(({ externalId }) => {
+    const call = callOfRow.get(externalId)
+    return call !== undefined && call !== externalId && saved.has(call)
+  })
   for (const { id, createdAt, updatedAt, meetingSeriesId, eventId, ...meeting } of old)
     await store.saveMeeting({ meeting: { ...meeting, deletedAt: now }, now })
   return old.length

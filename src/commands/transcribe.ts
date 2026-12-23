@@ -5,6 +5,7 @@ import {
   answerEntity,
   type BaseEnvironment,
   baseContext,
+  deadlineMargin,
   environmentOf,
   FETCH,
   MEETING_QUERY,
@@ -12,6 +13,7 @@ import {
   type MeetingTranscriptReceiptStore,
   processesElsewhereWhen,
   queryWordsAfterOptions,
+  runBudgetOf,
   speechLeavesMachine,
   type TranscriptionSpeech,
 } from "@wirecat/cli-core"
@@ -108,12 +110,13 @@ export const transcribeCommand = (deps: TranscribeDeps): Command => {
     .argument("[query...]", `field:value terms that pick the calls (default ${DEFAULT_QUERY}) — the fields are below`)
     .addHelpText(
       "after",
-      `\nThe calls the query names that have a recording and no transcript yet, newest first, at most ` +
-        `--max-meetings of them; without a query, ${DEFAULT_QUERY}. A recording already transcribed is not read ` +
-        `again unless it changed. WAV, GSM and M4A recordings need ffmpeg. A recording longer than one hour, or an ` +
+      `\nThe calls the query names that have a recording and no transcript yet, newest first and those that failed before last, at most ` +
+        `--max-meetings of them; without a query, ${DEFAULT_QUERY}. A call with a transcript is not heard again ` +
+        `without --replace. WAV, GSM and M4A recordings need ffmpeg. A recording longer than one hour, or an ` +
         `MP3, Ogg or FLAC file larger than ${LARGEST_COMPRESSED / 1024 / 1024} MB, is not transcribed. A call that ` +
         `fails is listed with what to do, and the rest go on; a refused key, no credit left or a service out of ` +
-        `reach stops the run.\n\n${fieldsHelp(MEETING_QUERY, GUIDE)}`,
+        `reach stops the run. So does a run near its time limit (--timeout): it keeps every transcript it ` +
+        `finished.\n\n${fieldsHelp(MEETING_QUERY, GUIDE)}`,
     )
     .option("--replace", "transcribe calls that already have a transcript too, replacing it")
     .option("--max-meetings <n>", "at most this many calls transcribed, newest first", count("--max-meetings"), 20)
@@ -123,10 +126,17 @@ export const transcribeCommand = (deps: TranscribeDeps): Command => {
     const context = baseContext(this, configuration.resolveSettings)
     const query = callQuery(words.join(" ").trim() || DEFAULT_QUERY)
     const env = deps.env()
-    const given = environmentOf<SpeechEnvironment>(this).speech
+    const environment = environmentOf<SpeechEnvironment>(this)
+    const given = environment.speech
     const core = await import("@wirecat/cli-core")
     const speech = given ?? core
-    const signal = deps.signal()
+    // At the deadline itself nothing is printed, so the run ends early enough to answer with the calls it finished.
+    const deadline = environment.deadline?.()
+    const cut = deadline
+      ? AbortSignal.timeout(Math.max(0, deadline.endsAt - deadlineMargin(deadline) - Date.now()))
+      : undefined
+    const outer = deps.signal()
+    const signal = cut && outer ? AbortSignal.any([outer, cut]) : (cut ?? outer)
     // The profile's own section, never the shared defaults; what it leaves unset comes from wcat's speech setting.
     const engine = await core.transcriptionEngine({
       app: IDENTITY,
@@ -144,29 +154,40 @@ export const transcribeCommand = (deps: TranscribeDeps): Command => {
     const sides = sourceOf(context.settings).recordingSides
     // Unbounded: run() already stops this cooperative command at its deadline by its signal, and it answers with what
     // it finished; the run's own deadline would throw that answer away instead.
-    const report = await context.run(
-      () =>
-        transcribeCalls(
-          {
-            store: deps.store(),
-            accountId: deps.accountId(),
-            files: deps.files,
-            decode: async (path) => (await speech.decodeChannelsFile(path, { maxBytes: LARGEST_COMPRESSED })).channels,
-            recognize: (pcm) => engine.recognize(pcm),
-            recognition: engine.recognition,
-            engine,
-            sides,
-          },
-          {
-            query,
-            limit,
-            ...(replace ? { replace } : {}),
-            progress: deps.progress,
-            ...(signal ? { signal } : {}),
-          },
-        ),
-      { unbounded: true },
-    )
+    const run = await core.transcriptionRun({
+      app: IDENTITY,
+      profile: context.settings.profile,
+      env,
+      ...(signal ? { signal } : {}),
+    })
+    const report = await context
+      .run(
+        () =>
+          transcribeCalls(
+            {
+              store: deps.store(),
+              accountId: deps.accountId(),
+              files: deps.files,
+              decode: async (path) =>
+                (await speech.decodeChannelsFile(path, { maxBytes: LARGEST_COMPRESSED })).channels,
+              recognize: (pcm) => engine.recognize(pcm),
+              recognition: engine.recognition,
+              engine,
+              run,
+              sides,
+            },
+            {
+              query,
+              limit,
+              ...(replace ? { replace } : {}),
+              progress: deps.progress,
+              ...(signal ? { signal } : {}),
+              budget: runBudgetOf(this),
+            },
+          ),
+        { unbounded: true },
+      )
+      .finally(run.end)
     deps.write(report, this)
   })
 }

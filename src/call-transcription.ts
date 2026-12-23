@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto"
 import type {
   MeetingDetails,
   MeetingMediaDescriptor,
@@ -72,10 +73,18 @@ export const speakersOf = (details: MeetingDetails, sides: readonly RecordingSid
   return sides.map((side) => (side === "caller" ? caller : employee))
 }
 
-/** One recorded call for cli-core's `transcribeMeeting`; the content hash keeps an unchanged file from a second run. */
+export interface HeardRecording {
+  hash: string
+  size: number
+  channels: readonly Pcm[]
+}
+
+/**
+ * One recorded call for cli-core's `transcribeMeeting`; the content hash keeps an unchanged file from a second run. A
+ * transferred call has a recording per leg: one transcript holds them all, each after the one before.
+ */
 export const callTranscriptionSource = (
-  { hash, size }: { hash: string; size: number },
-  channels: readonly Pcm[],
+  recordings: readonly [HeardRecording, ...HeardRecording[]],
   {
     format,
     recognize,
@@ -83,23 +92,35 @@ export const callTranscriptionSource = (
     speakers = null,
   }: { format: string; recognize: Recognize; recognition: Recognition; speakers?: readonly string[] | null },
 ): MeetingTranscriptionSource => {
-  const durationMs = durationMsOf(channels)
+  const [first] = recordings
+  const hash =
+    recordings.length === 1
+      ? first.hash
+      : createHash("sha256")
+          .update(recordings.map((one) => one.hash).join("\n"))
+          .digest("hex")
   const media: MeetingMediaDescriptor = {
     id: hash.slice(0, 32),
     contentHash: hash,
-    size,
-    durationMs,
+    size: recordings.reduce((sum, { size }) => sum + size, 0),
+    durationMs: recordings.reduce((sum, { channels }) => sum + durationMsOf(channels), 0),
     format,
-    sampleRate: channels[0]?.rate ?? 8000,
-    channels: channels.length,
+    sampleRate: first.channels[0]?.rate ?? 8000,
+    channels: recordings.reduce((most, { channels }) => Math.max(most, channels.length), 0),
     recognition: { ...recognition, timing: "recognition-segments" },
   }
   return {
     describe: async () => media,
     async *segments() {
-      const pieces: TimedText[][] = []
-      for (const channel of channels) pieces.push(await recognize(channel))
-      yield* dialogue(pieces, durationMs, speakers)
+      let offset = 0
+      for (const { channels } of recordings) {
+        const pieces: TimedText[][] = []
+        for (const channel of channels) pieces.push(await recognize(channel))
+        const durationMs = durationMsOf(channels)
+        for (const line of dialogue(pieces, durationMs, speakers))
+          yield { ...line, startMs: line.startMs + offset, endMs: line.endMs + offset }
+        offset += durationMs
+      }
     },
   }
 }
