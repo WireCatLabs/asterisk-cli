@@ -60,7 +60,7 @@
     "@wirecat/cli-base": "3.9.0",
     "@wirecat/cli-core": "3.23.0",
     "commander": "15.0.0",
-    "mysql2": "3.24.6",
+    "mysql2": "3.27.0",
     "pg": "8.23.1",
     "ssh2": "^1.17.0",
     "valibot": "1.5.0"
