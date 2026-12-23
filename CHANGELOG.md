@@ -38,6 +38,13 @@ Notable changes to `@wirecat/asterisk-cli`. One section per version, newest firs
 - **A sync that stops at its time limit goes on from the first call it did not reach**, so a busy stretch no longer stops it at the same calls each time.
 - cli-core 3.23.0 (from 3.22.0) and cli-base 3.9.0.
 
+### Security
+
+- **mysql2 3.27.0, for a SQL injection on some database servers**
+  ([GHSA-f763-mv98-7rv9](https://github.com/advisories/GHSA-f763-mv98-7rv9)). On a MySQL or MariaDB server in the
+  `NO_BACKSLASH_ESCAPES` mode, a value in a query could end its quotes and run as SQL. pbx reads the CDR database
+  through that call, in a read-only transaction.
+
 ## 0.21.0 — 14.12.2026
 
 ### Changed — may break callers
